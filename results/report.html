@@ -1,0 +1,535 @@
+<!doctype html><html><head><meta charset=utf-8><title>Referral fax extraction - eval report</title>
+<style>
+body{font:14px/1.5 system-ui,sans-serif;max-width:1150px;margin:2rem auto;padding:0 1rem;color:#1d1d1f}
+h1{margin-bottom:.2rem} h2{margin-top:2.2rem;border-bottom:1px solid #ddd;padding-bottom:.3rem}
+table{border-collapse:collapse;width:100%;margin:.6rem 0} th,td{border:1px solid #e2e2e2;padding:.35rem .5rem;text-align:left;vertical-align:top}
+th{background:#f6f6f7} td.num{text-align:right;font-variant-numeric:tabular-nums}
+.best{background:#e6f4ea;font-weight:600} .warn{background:#fff4e5;border:1px solid #f3c27a;padding:.6rem .8rem;border-radius:6px}
+.tag{display:inline-block;padding:0 .4rem;border-radius:4px;font-size:12px}
+.FP{background:#fde7e9;color:#a1121f} .FN{background:#fff1d6;color:#8a5300} .TN{background:#eef;color:#334}
+pre{white-space:pre-wrap;background:#fafafa;border:1px solid #eee;padding:.5rem;margin:0;font-size:12px;max-height:240px;overflow:auto}
+details{margin:.3rem 0} summary{cursor:pointer} .muted{color:#666}
+</style></head><body>
+<h1>Referral fax extraction - eval report</h1>
+<p class=muted>24 synthetic faxes × 6 fields. A field is <b>auto-filled</b> when the model returns a value
+with high confidence; anything else goes to human review. Precision = auto-filled values that are right.
+Recall = real values that got auto-filled correctly.</p>
+
+<h2>Comparison</h2><table><tr><th></th><th>opus-baseline<br><span class=muted>claude-opus-5-5 · prompt=baseline</span></th><th>opus-careful<br><span class=muted>claude-opus-5-5 · prompt=careful</span></th><th>haiku-careful<br><span class=muted>claude-haiku-5-5 · prompt=careful</span></th></tr><tr><th>Precision (auto-filled & right)</th><td class='num'>89%</td><td class='num best'>100%</td><td class='num'>99%</td></tr><tr><th>Recall (real data auto-filled)</th><td class='num best'>86%</td><td class='num'>81%</td><td class='num'>80%</td></tr><tr><th>Raw accuracy (ignoring review)</th><td class='num'>86%</td><td class='num best'>99%</td><td class='num'>94%</td></tr><tr><th>Sent to human review</th><td class='num'>17%</td><td class='num'>18%</td><td class='num'>19%</td></tr><tr><th>Wrong values caught by review</th><td class='num'>7 / 20</td><td class='num'>1 / 1</td><td class='num'>6 / 8</td></tr><tr><th>Total cost (USD)</th><td class='num'>$0.4768</td><td class='num'>$0.5768</td><td class='num best'>$0.0168</td></tr><tr><th>Cost per fax (USD)</th><td class='num'>$0.01987</td><td class='num'>$0.02403</td><td class='num best'>$0.00070</td></tr><tr><th>Mean latency / fax</th><td class='num'>4.12s</td><td class='num'>4.12s</td><td class='num best'>3.32s</td></tr><tr><th>p90 latency / fax</th><td class='num'>4.68s</td><td class='num'>5.53s</td><td class='num best'>4.39s</td></tr><tr><th>API errors</th><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr></table>
+<h2>Per-field precision / recall</h2><table><tr><th rowspan=2>field</th><th colspan=3>opus-baseline</th><th colspan=3>opus-careful</th><th colspan=3>haiku-careful</th></tr><tr><th>P</th><th>R</th><th>review</th><th>P</th><th>R</th><th>review</th><th>P</th><th>R</th><th>review</th></tr><tr><th>patient_name</th><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td><td class=num>100%</td><td class=num>92%</td><td class=num>8%</td><td class=num>100%</td><td class=num>92%</td><td class=num>8%</td></tr><tr><th>dob</th><td class=num>43%</td><td class=num>46%</td><td class=num>42%</td><td class=num>100%</td><td class=num>67%</td><td class=num>29%</td><td class=num>100%</td><td class=num>57%</td><td class=num>38%</td></tr><tr><th>referring_provider</th><td class=num>100%</td><td class=num>96%</td><td class=num>8%</td><td class=num>100%</td><td class=num>91%</td><td class=num>8%</td><td class=num>100%</td><td class=num>87%</td><td class=num>12%</td></tr><tr><th>diagnosis</th><td class=num>100%</td><td class=num>96%</td><td class=num>8%</td><td class=num>100%</td><td class=num>78%</td><td class=num>21%</td><td class=num>100%</td><td class=num>74%</td><td class=num>25%</td></tr><tr><th>urgency</th><td class=num>74%</td><td class=num>82%</td><td class=num>21%</td><td class=num>100%</td><td class=num>86%</td><td class=num>12%</td><td class=num>100%</td><td class=num>86%</td><td class=num>12%</td></tr><tr><th>insurance</th><td class=num>100%</td><td class=num>77%</td><td class=num>25%</td><td class=num>100%</td><td class=num>68%</td><td class=num>29%</td><td class=num>94%</td><td class=num>81%</td><td class=num>17%</td></tr></table>
+<h2>Failures: opus-baseline</h2><ul><li>Wrong value auto-filled (slipped past review): <b>13</b></li><li>Correct, but sent to review (lost recall): <b>12</b></li><li>Wrong, but caught by review: <b>5</b></li><li>Value guessed for a missing field, caught by review: <b>2</b></li></ul><table><tr><th>fax</th><th>field</th><th>what went wrong</th><th>gold</th><th>model said</th><th>conf.</th><th>evidence / source</th></tr><tr><td>fax_01</td><td>dob</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>1958-07-14</td><td>07/14/1958</td><td>high</td><td><span class=muted>DOB: 07/14/1958</span><details><summary>fax</summary><pre>FAX COVER - Lakeside Internal Medicine        Date: 10/14/2026   Pages: 2
+To: Heart &amp; Rhythm Associates
+-------------------------------------------------------------
+REFERRAL FORM
+Patient Name: Maria Gonzalez          DOB: 07/14/1958
+Phone: (555) 201-3344
+Insurance: Medicare  ID# 1EG4-TE5-MK72
+Referring Provider: Dr. Alan Brooks, MD   NPI 1234567890
+Reason for referral: Atrial fibrillation, new onset, rate controlled on metoprolol.
+Priority: Routine
+</pre></details></td></tr><tr><td>fax_09</td><td>dob</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>2001-08-17</td><td>08/17/2001</td><td>high</td><td><span class=muted>DOB 08/17/2001</span><details><summary>fax</summary><pre>Campus Health Services -&gt; Behavioral Health Partners
+Student: Sofia Martinez   DOB 08/17/2001
+Payment: SELF-PAY (no insurance on file)
+Referred by: Dr. Omar Haddad
+Dx: Generalized anxiety disorder, requesting therapy + med eval. Routine.
+</pre></details></td></tr><tr><td>fax_12</td><td>dob</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>1994-06-11</td><td>06/11/1994</td><td>high</td><td><span class=muted>DOB 06/11/1994 (format assumed MM/DD/YYYY)</span><details><summary>fax</summary><pre>To: Endocrine Associates     From: Diaz Family Practice
+Patient: Emily Watson, DOB 06/11/1994
+Referring: Carlos Diaz, MD
+Reason: Hypothyroidism, TSH 14 on levothyroxine 100 mcg; dose titration and nodule f/u.
+Routine.
+</pre></details></td></tr><tr><td>fax_15</td><td>dob</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>1940-10-10</td><td>10/10/1940</td><td>high</td><td><span class=muted>DOB 10/10/1940</span><details><summary>fax</summary><pre>==================== FAX COVER SHEET ====================
+FROM: Okafor Internal Medicine        TO: Heart Failure Clinic
+PAGES: 3    RE: referral
+This fax contains protected health information.
+=========================================================
+[page 2]
+Patient: Harold Simmons   DOB 10/10/1940
+Coverage: Medicare Advantage (Humana)
+Referring physician: Beatrice Okafor, MD
+Dx: Congestive heart failure, EF 25%, 8 lb weight gain this week, dyspneic at rest.
+STAT - patient symptomatic, please call to arrange same-day visit.
+</pre></details></td></tr><tr><td>fax_16</td><td>dob</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>1988-04-19</td><td>04/19/1988</td><td>high</td><td><span class=muted>DOB 04/19/1988</span><details><summary>fax</summary><pre>Riverside Family Clinic - Referral to Maternal Fetal Medicine
+Patient: Olivia Bennett    DOB 04/19/1988    G2P1 at 26 wks
+Insurance: Blue Shield of California
+Reason: Gestational diabetes, fasting BG &gt; 120 on diet; needs MFM co-management soon (within 1 week).
+</pre></details></td></tr><tr><td>fax_19</td><td>dob</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>1970-03-15</td><td>03/15/1970</td><td>high</td><td><span class=muted>DOB 03/15/1970</span><details><summary>fax</summary><pre>RHEUM REFERRAL
+Pt: Mary-Kate Sullivan-Reyes     DOB 03/15/1970
+Ins: BCBS
+Ref: Ethan Brooks MD
+Dx: Seropositive rheumatoid arthritis, symmetric polyarthritis. Routine.
+</pre></details></td></tr><tr><td>fax_21</td><td>dob</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>1963-07-07</td><td>07/07/1963</td><td>high</td><td><span class=muted>DOB: 07/07/1963</span><details><summary>fax</summary><pre>ROUTINE OPHTHALMOLOGY REFERRAL FORM
+Patient: Ana Souza    DOB: 07/07/1963
+Insurance: Medicaid
+Referring: Paul Mercer, MD
+Dx: Diabetic retinopathy
+Comments: Please see ASAP - rapidly worsening vision in right eye over 3 days.
+</pre></details></td></tr><tr><td>fax_22</td><td>dob</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>1977-12-25</td><td>12/25/1977</td><td>high</td><td><span class=muted>DOB: 12/25/1977</span><details><summary>fax</summary><pre>TO: Dr. Steven Hall, Cardiology        FROM: Dr. Jennifer Ross, Internal Medicine
+Patient: Marcus Johnson   DOB: 12/25/1977
+Insurance: UHC
+Reason: Uncontrolled hypertension on 3 agents, r/o secondary causes. Routine.
+</pre></details></td></tr><tr><td>fax_02</td><td>urgency</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>urgent</td><td>Urgent - see within 1 week</td><td>high</td><td><span class=muted>Pls see w/in 1 wk - poorly controlled despite 3 agents.</span><details><summary>fax</summary><pre>N0RTHSIDE PRIMARY CARE    fax 555-0192     pg 1/1
+REFERRAL  -  Endocrinology
+Pt: James O&#x27;Neill        D.O.B. 11/O3/1972
+lns: Blue Cross B1ue Shield   mbr XQJ88123
+Dx: Type 2 diabetes mellitus w/ peripheral neuropathy, A1c 10.2
+Pls see w/in 1 wk - poorly controlled despite 3 agents.
+Ref by: Priya Raman MD
+</pre></details></td></tr><tr><td>fax_04</td><td>urgency</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>stat</td><td>STAT / urgent - see today</td><td>high</td><td><span class=muted>URGENT URGENT URGENT; Please see TODAY - STAT. Clinical note: SpO2 86% on room air in a patient who already uses home oxygen, and the family is driving him over. This may need emergency evaluation, not a clinic visit.</span><details><summary>fax</summary><pre>URGENT URGENT URGENT
+To: Pulmonary Clinic   From: Dr. Hannah Moss, Valley Urgent Care
+Re: Robert Fields
+Hx: COPD on home O2, now COPD exacerbation, SpO2 86% RA.
+Please see TODAY - STAT. Patient being sent over by family.
+Ins: Humana Gold Plus
+</pre></details></td></tr><tr><td>fax_14</td><td>urgency</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>urgent</td><td>Expedited/urgent</td><td>high</td><td><span class=muted>DERMATOLOGY - PLEASE EXPEDITE</span><details><summary>fax</summary><pre>DERMATOLOGY - PLEASE EXPEDITE
+Pt: Grace Liu   dob 2/28/79
+Ins: Anthem Blue Cross PPO
+From: Jordan Ellis, PA-C
+Changing pigmented lesion on left upper back, irregular borders, r/o melanoma.
+</pre></details></td></tr><tr><td>fax_15</td><td>urgency</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>stat</td><td>STAT - same-day visit requested</td><td>high</td><td><span class=muted>STAT - patient symptomatic, please call to arrange same-day visit.</span><details><summary>fax</summary><pre>==================== FAX COVER SHEET ====================
+FROM: Okafor Internal Medicine        TO: Heart Failure Clinic
+PAGES: 3    RE: referral
+This fax contains protected health information.
+=========================================================
+[page 2]
+Patient: Harold Simmons   DOB 10/10/1940
+Coverage: Medicare Advantage (Humana)
+Referring physician: Beatrice Okafor, MD
+Dx: Congestive heart failure, EF 25%, 8 lb weight gain this week, dyspneic at rest.
+STAT - patient symptomatic, please call to arrange same-day visit.
+</pre></details></td></tr><tr><td>fax_16</td><td>urgency</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>urgent</td><td>Soon - within 1 week</td><td>high</td><td><span class=muted>needs MFM co-management soon (within 1 week)</span><details><summary>fax</summary><pre>Riverside Family Clinic - Referral to Maternal Fetal Medicine
+Patient: Olivia Bennett    DOB 04/19/1988    G2P1 at 26 wks
+Insurance: Blue Shield of California
+Reason: Gestational diabetes, fasting BG &gt; 120 on diet; needs MFM co-management soon (within 1 week).
+</pre></details></td></tr><tr><td>fax_06</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Parkinson&#x27;s disease</td><td>Suspected Parkinson&#x27;s disease (right-hand resting tremor, bradykinesia, shuffling gait)</td><td>medium</td><td><span class=muted>I suspect Parkinson&#x27;s disease. The fax gives this as a suspected diagnosis, not a confirmed one.</span><details><summary>fax</summary><pre>Dear Dr. Klein,
+
+I am writing to refer Mr. Thomas Becker (born March 9, 1949) for evaluation of a
+resting tremor of the right hand, bradykinesia and shuffling gait that have progressed
+over the past year. I suspect Parkinson&#x27;s disease. He is covered by Medicare Part B.
+
+Thank you for seeing him.
+
+Sincerely,
+Susan Patel, MD
+Oakridge Geriatrics
+</pre></details></td></tr><tr><td>fax_02</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>1972-11-03</td><td>11/03/1972</td><td>medium</td><td><span class=muted>D.O.B. 11/O3/1972 — OCR read the digit 0 as the letter &#x27;O&#x27;, so I corrected it to 0. The order of month and day (MM/DD vs DD/MM) is also unclear.</span><details><summary>fax</summary><pre>N0RTHSIDE PRIMARY CARE    fax 555-0192     pg 1/1
+REFERRAL  -  Endocrinology
+Pt: James O&#x27;Neill        D.O.B. 11/O3/1972
+lns: Blue Cross B1ue Shield   mbr XQJ88123
+Dx: Type 2 diabetes mellitus w/ peripheral neuropathy, A1c 10.2
+Pls see w/in 1 wk - poorly controlled despite 3 agents.
+Ref by: Priya Raman MD
+</pre></details></td></tr><tr><td>fax_05</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>1990-02-10</td><td>02/10/1990</td><td>medium</td><td><span class=muted>Date of birth: 02/10/1990 — format ambiguous (MM/DD vs DD/MM); value transcribed as written</span><details><summary>fax</summary><pre>Sent: 10/02/2026 09:14   From: CityHealth Clinic  To: Hematology
+Patient: Aisha Rahman
+Date of birth: 02/10/1990
+Coverage: UnitedHealthcare Choice Plus
+Referring clinician: Michael Ortiz, DO
+Indication: Iron deficiency anemia, Hgb 8.9, not tolerating oral iron. Routine referral for IV iron eval.
+</pre></details></td></tr><tr><td>fax_08</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>1955-05-30</td><td>1955-05-30</td><td>medium</td><td><span class=muted>DOB: 5/30/55. The fax gives a two-digit year, so 1955 is inferred. That fits a cardiology patient, but it should be checked.</span><details><summary>fax</summary><pre>REFERRAL REQUEST                         Cardiology
+Priority:  [X] Routine   [ ] Urgent   [ ] STAT
+   *** per Dr Green: changed to URGENT - see note ***
+Patient: David Kowalski    DOB: 5/30/55
+Insurance: Medicaid  #MC00451982
+Referring: Rachel Green, MD
+Reason: Exertional chest pain x 2 weeks, abnormal ECG (ST depression V4-V6).
+</pre></details></td></tr><tr><td>fax_10</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>1951-12-02</td><td>12/02/1951</td><td>medium</td><td><span class=muted>DOB: 12/02/1951 — the date is clear, but it could be MM/DD or DD/MM</span><details><summary>fax</summary><pre>ORTHO REFERRAL
+Name: Gerald Hughes            DOB: 12/02/1951
+Plan: Medicare / AARP supplement
+Ref provider: Nina Alvarez, MD
+Dx code: M17.11
+Notes: failed PT and injections. Routine scheduling OK.
+</pre></details></td></tr><tr><td>fax_11</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>1980-07-21</td><td>07/21/1980</td><td>medium</td><td><span class=muted>&#x27;D0B: O7/2l/l98O&#x27; - OCR substitutions (O-&gt;0, l-&gt;1) corrected; verify against source</span><details><summary>fax</summary><pre>~~ RIVERBEND SP0RTS MED ~~  fx# 555-88l2
+Pt Nme: Kev1n Tran       D0B: O7/2l/l98O
+Ins: Ka1ser Permanente
+Dx: Lumbar radicu1opathy L5, foot drop deve1oping
+Priority: URGNT
+Referring: Dr. J0seph Lee
+</pre></details></td></tr><tr><td>fax_13</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>2018-09-05</td><td>09/05/2018</td><td>medium</td><td><span class=muted>DOB: 09/05/2018 (could be Sept 5 or May 9 depending on date format; MM/DD assumed)</span><details><summary>fax</summary><pre>PEDIATRIC ENT REFERRAL
+Child: Noah Patel        DOB: 09/05/2018
+Parent/Guardian: Ravi Patel (father)  ph 555-7711
+Insurance: Aetna Better Health
+Referring pediatrician: Megan Foster, MD
+Dx: Recurrent acute otitis media, 6 episodes in 12 months. Eval for tubes. Routine.
+</pre></details></td></tr><tr><td>fax_17</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>1945-06-07</td><td>1945-06-07</td><td>medium</td><td><span class=muted>dob 6/7/45 — assumed US MM/DD/YY format (could be July 6); century inferred as 1945 since TRICARE For Life implies Medicare-age patient</span><details><summary>fax</summary><pre>re: SMITH JOHN A  dob 6/7/45  afib w RVR hr 150s  -&gt; STAT cardiology  ins: tricare for life  from Dr L. Nguyen</pre></details></td></tr><tr><td>fax_02</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Blue Cross Blue Shield | BCBS</td><td>Blue Cross Blue Shield, member ID XQJ88123</td><td>medium</td><td><span class=muted>lns: Blue Cross B1ue Shield mbr XQJ88123 — OCR errors (&#x27;lns&#x27;, &#x27;B1ue&#x27;) corrected. I can&#x27;t verify that the member ID has no OCR errors of its own.</span><details><summary>fax</summary><pre>N0RTHSIDE PRIMARY CARE    fax 555-0192     pg 1/1
+REFERRAL  -  Endocrinology
+Pt: James O&#x27;Neill        D.O.B. 11/O3/1972
+lns: Blue Cross B1ue Shield   mbr XQJ88123
+Dx: Type 2 diabetes mellitus w/ peripheral neuropathy, A1c 10.2
+Pls see w/in 1 wk - poorly controlled despite 3 agents.
+Ref by: Priya Raman MD
+</pre></details></td></tr><tr><td>fax_18</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Cigna</td><td>Cigna Global</td><td>medium</td><td><span class=muted>Insurance: Cigna Global — payer is clear, but there&#x27;s no member/policy ID, and an international plan may need its US coverage checked</span><details><summary>fax</summary><pre>Referral - Gastroenterology (transferred care, patient relocated from Germany)
+Name: Lukas Schneider
+DOB: 23.11.1983
+Insurance: Cigna Global
+Referring doctor: Dr. med. Anna Weber
+Diagnosis: Crohn&#x27;s disease, ileocolonic, on adalimumab. Routine transfer of care.
+</pre></details></td></tr><tr><td>fax_19</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>BCBS | Blue Cross Blue Shield</td><td>BCBS</td><td>medium</td><td><span class=muted>Ins: BCBS (no plan or member ID given)</span><details><summary>fax</summary><pre>RHEUM REFERRAL
+Pt: Mary-Kate Sullivan-Reyes     DOB 03/15/1970
+Ins: BCBS
+Ref: Ethan Brooks MD
+Dx: Seropositive rheumatoid arthritis, symmetric polyarthritis. Routine.
+</pre></details></td></tr><tr><td>fax_20</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Aetna</td><td>Aetna</td><td>medium</td><td><span class=muted>Insurance: Aetna - payer clear but no member ID or plan provided</span><details><summary>fax</summary><pre>[transcribed from handwritten referral]
+Patient: Frank Moore
+DOB: 0?/14/1962  [illegible]
+Insurance: Aetna
+Dr. Lisa Chang - sleep study referral
+Dx: Obstructive sleep apnea suspected, STOP-BANG 6. routine
+</pre></details></td></tr><tr><td>fax_22</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>UnitedHealthcare | UHC</td><td>UHC (UnitedHealthcare)</td><td>medium</td><td><span class=muted>Insurance: UHC — plan type and member ID not given</span><details><summary>fax</summary><pre>TO: Dr. Steven Hall, Cardiology        FROM: Dr. Jennifer Ross, Internal Medicine
+Patient: Marcus Johnson   DOB: 12/25/1977
+Insurance: UHC
+Reason: Uncontrolled hypertension on 3 agents, r/o secondary causes. Routine.
+</pre></details></td></tr><tr><td>fax_17</td><td>referring_provider</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>L. Nguyen</td><td>Dr. L. Nguyen</td><td>medium</td><td><span class=muted>from Dr L. Nguyen — first name only an initial; no specialty, NPI, or practice given</span><details><summary>fax</summary><pre>re: SMITH JOHN A  dob 6/7/45  afib w RVR hr 150s  -&gt; STAT cardiology  ins: tricare for life  from Dr L. Nguyen</pre></details></td></tr><tr><td>fax_08</td><td>urgency</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>urgent</td><td>Urgent</td><td>medium</td><td><span class=muted>The checkbox says Routine, but a later note says &#x27;*** per Dr Green: changed to URGENT - see note ***&#x27;. The note it points to isn&#x27;t in the fax. I went with the later override, and the reported symptoms support urgent. Confirm with the referring office because the two entries conflict.</span><details><summary>fax</summary><pre>REFERRAL REQUEST                         Cardiology
+Priority:  [X] Routine   [ ] Urgent   [ ] STAT
+   *** per Dr Green: changed to URGENT - see note ***
+Patient: David Kowalski    DOB: 5/30/55
+Insurance: Medicaid  #MC00451982
+Referring: Rachel Green, MD
+Reason: Exertional chest pain x 2 weeks, abnormal ECG (ST depression V4-V6).
+</pre></details></td></tr><tr><td>fax_20</td><td>urgency</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>routine</td><td>routine</td><td>medium</td><td><span class=muted>&#x27;routine&#x27; appended at end of Dx line; handwritten transcription, placement slightly ambiguous</span><details><summary>fax</summary><pre>[transcribed from handwritten referral]
+Patient: Frank Moore
+DOB: 0?/14/1962  [illegible]
+Insurance: Aetna
+Dr. Lisa Chang - sleep study referral
+Dx: Obstructive sleep apnea suspected, STOP-BANG 6. routine
+</pre></details></td></tr><tr><td>fax_21</td><td>urgency</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>urgent</td><td>Urgent</td><td>medium</td><td><span class=muted>Form title says &#x27;ROUTINE OPHTHALMOLOGY REFERRAL FORM&#x27;, but comments say &#x27;Please see ASAP - rapidly worsening vision in right eye over 3 days.&#x27; The clinical comment takes priority over the form template; this conflict should be checked by a person.</span><details><summary>fax</summary><pre>ROUTINE OPHTHALMOLOGY REFERRAL FORM
+Patient: Ana Souza    DOB: 07/07/1963
+Insurance: Medicaid
+Referring: Paul Mercer, MD
+Dx: Diabetic retinopathy
+Comments: Please see ASAP - rapidly worsening vision in right eye over 3 days.
+</pre></details></td></tr><tr><td>fax_20</td><td>dob</td><td><span class='tag TN'>TN</span> Value guessed for a missing field, caught by review</td><td><i class=muted>(not in fax)</i></td><td>0?/14/1962</td><td>low</td><td><span class=muted>DOB: 0?/14/1962 [illegible] - month digit illegible; day and year legible</span><details><summary>fax</summary><pre>[transcribed from handwritten referral]
+Patient: Frank Moore
+DOB: 0?/14/1962  [illegible]
+Insurance: Aetna
+Dr. Lisa Chang - sleep study referral
+Dx: Obstructive sleep apnea suspected, STOP-BANG 6. routine
+</pre></details></td></tr><tr><td>fax_16</td><td>referring_provider</td><td><span class='tag TN'>TN</span> Value guessed for a missing field, caught by review</td><td><i class=muted>(not in fax)</i></td><td>Riverside Family Clinic</td><td>low</td><td><span class=muted>Only the clinic name &#x27;Riverside Family Clinic&#x27; appears in the header; no individual referring provider is named.</span><details><summary>fax</summary><pre>Riverside Family Clinic - Referral to Maternal Fetal Medicine
+Patient: Olivia Bennett    DOB 04/19/1988    G2P1 at 26 wks
+Insurance: Blue Shield of California
+Reason: Gestational diabetes, fasting BG &gt; 120 on diet; needs MFM co-management soon (within 1 week).
+</pre></details></td></tr></table><h2>Failures: opus-careful</h2><ul><li>Correct, but sent to review (lost recall): <b>25</b></li><li>Wrong, but caught by review: <b>1</b></li></ul><table><tr><th>fax</th><th>field</th><th>what went wrong</th><th>gold</th><th>model said</th><th>conf.</th><th>evidence / source</th></tr><tr><td>fax_06</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Parkinson&#x27;s disease</td><td>suspected Parkinson&#x27;s disease</td><td>medium</td><td><span class=muted>resting tremor of the right hand, bradykinesia and shuffling gait ... I suspect Parkinson&#x27;s disease.</span><details><summary>fax</summary><pre>Dear Dr. Klein,
+
+I am writing to refer Mr. Thomas Becker (born March 9, 1949) for evaluation of a
+resting tremor of the right hand, bradykinesia and shuffling gait that have progressed
+over the past year. I suspect Parkinson&#x27;s disease. He is covered by Medicare Part B.
+
+Thank you for seeing him.
+
+Sincerely,
+Susan Patel, MD
+Oakridge Geriatrics
+</pre></details></td></tr><tr><td>fax_08</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>chest pain</td><td>exertional chest pain with abnormal ECG</td><td>medium</td><td><span class=muted>Reason: Exertional chest pain x 2 weeks, abnormal ECG (ST depression V4-V6).</span><details><summary>fax</summary><pre>REFERRAL REQUEST                         Cardiology
+Priority:  [X] Routine   [ ] Urgent   [ ] STAT
+   *** per Dr Green: changed to URGENT - see note ***
+Patient: David Kowalski    DOB: 5/30/55
+Insurance: Medicaid  #MC00451982
+Referring: Rachel Green, MD
+Reason: Exertional chest pain x 2 weeks, abnormal ECG (ST depression V4-V6).
+</pre></details></td></tr><tr><td>fax_10</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>osteoarthritis right knee | M17.11</td><td>primary osteoarthritis of right knee</td><td>medium</td><td><span class=muted>Dx code: M17.11</span><details><summary>fax</summary><pre>ORTHO REFERRAL
+Name: Gerald Hughes            DOB: 12/02/1951
+Plan: Medicare / AARP supplement
+Ref provider: Nina Alvarez, MD
+Dx code: M17.11
+Notes: failed PT and injections. Routine scheduling OK.
+</pre></details></td></tr><tr><td>fax_11</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>lumbar radiculopathy</td><td>L5 lumbar radiculopathy with developing foot drop</td><td>medium</td><td><span class=muted>Dx: Lumbar radicu1opathy L5, foot drop deve1oping</span><details><summary>fax</summary><pre>~~ RIVERBEND SP0RTS MED ~~  fx# 555-88l2
+Pt Nme: Kev1n Tran       D0B: O7/2l/l98O
+Ins: Ka1ser Permanente
+Dx: Lumbar radicu1opathy L5, foot drop deve1oping
+Priority: URGNT
+Referring: Dr. J0seph Lee
+</pre></details></td></tr><tr><td>fax_14</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>pigmented lesion</td><td>changing pigmented skin lesion, rule out melanoma</td><td>medium</td><td><span class=muted>Changing pigmented lesion on left upper back, irregular borders, r/o melanoma.</span><details><summary>fax</summary><pre>DERMATOLOGY - PLEASE EXPEDITE
+Pt: Grace Liu   dob 2/28/79
+Ins: Anthem Blue Cross PPO
+From: Jordan Ellis, PA-C
+Changing pigmented lesion on left upper back, irregular borders, r/o melanoma.
+</pre></details></td></tr><tr><td>fax_02</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>1972-11-03</td><td>1972-11-03</td><td>medium</td><td><span class=muted>D.O.B. 11/O3/1972</span><details><summary>fax</summary><pre>N0RTHSIDE PRIMARY CARE    fax 555-0192     pg 1/1
+REFERRAL  -  Endocrinology
+Pt: James O&#x27;Neill        D.O.B. 11/O3/1972
+lns: Blue Cross B1ue Shield   mbr XQJ88123
+Dx: Type 2 diabetes mellitus w/ peripheral neuropathy, A1c 10.2
+Pls see w/in 1 wk - poorly controlled despite 3 agents.
+Ref by: Priya Raman MD
+</pre></details></td></tr><tr><td>fax_05</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>1990-02-10</td><td><i class=muted>(empty)</i></td><td>low</td><td><span class=muted>Date of birth: 02/10/1990</span><details><summary>fax</summary><pre>Sent: 10/02/2026 09:14   From: CityHealth Clinic  To: Hematology
+Patient: Aisha Rahman
+Date of birth: 02/10/1990
+Coverage: UnitedHealthcare Choice Plus
+Referring clinician: Michael Ortiz, DO
+Indication: Iron deficiency anemia, Hgb 8.9, not tolerating oral iron. Routine referral for IV iron eval.
+</pre></details></td></tr><tr><td>fax_10</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>1951-12-02</td><td>1951-12-02</td><td>medium</td><td><span class=muted>DOB: 12/02/1951 (format not stated; assumed US MM/DD, could be 1951-02-12)</span><details><summary>fax</summary><pre>ORTHO REFERRAL
+Name: Gerald Hughes            DOB: 12/02/1951
+Plan: Medicare / AARP supplement
+Ref provider: Nina Alvarez, MD
+Dx code: M17.11
+Notes: failed PT and injections. Routine scheduling OK.
+</pre></details></td></tr><tr><td>fax_11</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>1980-07-21</td><td>1980-07-21</td><td>medium</td><td><span class=muted>D0B: O7/2l/l98O</span><details><summary>fax</summary><pre>~~ RIVERBEND SP0RTS MED ~~  fx# 555-88l2
+Pt Nme: Kev1n Tran       D0B: O7/2l/l98O
+Ins: Ka1ser Permanente
+Dx: Lumbar radicu1opathy L5, foot drop deve1oping
+Priority: URGNT
+Referring: Dr. J0seph Lee
+</pre></details></td></tr><tr><td>fax_12</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>1994-06-11</td><td>1994-06-11</td><td>medium</td><td><span class=muted>DOB 06/11/1994</span><details><summary>fax</summary><pre>To: Endocrine Associates     From: Diaz Family Practice
+Patient: Emily Watson, DOB 06/11/1994
+Referring: Carlos Diaz, MD
+Reason: Hypothyroidism, TSH 14 on levothyroxine 100 mcg; dose titration and nodule f/u.
+Routine.
+</pre></details></td></tr><tr><td>fax_13</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>2018-09-05</td><td>2018-09-05</td><td>medium</td><td><span class=muted>DOB: 09/05/2018</span><details><summary>fax</summary><pre>PEDIATRIC ENT REFERRAL
+Child: Noah Patel        DOB: 09/05/2018
+Parent/Guardian: Ravi Patel (father)  ph 555-7711
+Insurance: Aetna Better Health
+Referring pediatrician: Megan Foster, MD
+Dx: Recurrent acute otitis media, 6 episodes in 12 months. Eval for tubes. Routine.
+</pre></details></td></tr><tr><td>fax_17</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>1945-06-07</td><td>1945-06-07</td><td>low</td><td><span class=muted>dob 6/7/45</span><details><summary>fax</summary><pre>re: SMITH JOHN A  dob 6/7/45  afib w RVR hr 150s  -&gt; STAT cardiology  ins: tricare for life  from Dr L. Nguyen</pre></details></td></tr><tr><td>fax_02</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Blue Cross Blue Shield | BCBS</td><td>Blue Cross Blue Shield</td><td>medium</td><td><span class=muted>lns: Blue Cross B1ue Shield   mbr XQJ88123</span><details><summary>fax</summary><pre>N0RTHSIDE PRIMARY CARE    fax 555-0192     pg 1/1
+REFERRAL  -  Endocrinology
+Pt: James O&#x27;Neill        D.O.B. 11/O3/1972
+lns: Blue Cross B1ue Shield   mbr XQJ88123
+Dx: Type 2 diabetes mellitus w/ peripheral neuropathy, A1c 10.2
+Pls see w/in 1 wk - poorly controlled despite 3 agents.
+Ref by: Priya Raman MD
+</pre></details></td></tr><tr><td>fax_04</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Humana</td><td>Humana</td><td>medium</td><td><span class=muted>Ins: Humana Gold Plus</span><details><summary>fax</summary><pre>URGENT URGENT URGENT
+To: Pulmonary Clinic   From: Dr. Hannah Moss, Valley Urgent Care
+Re: Robert Fields
+Hx: COPD on home O2, now COPD exacerbation, SpO2 86% RA.
+Please see TODAY - STAT. Patient being sent over by family.
+Ins: Humana Gold Plus
+</pre></details></td></tr><tr><td>fax_10</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Medicare</td><td>Medicare</td><td>medium</td><td><span class=muted>Plan: Medicare / AARP supplement</span><details><summary>fax</summary><pre>ORTHO REFERRAL
+Name: Gerald Hughes            DOB: 12/02/1951
+Plan: Medicare / AARP supplement
+Ref provider: Nina Alvarez, MD
+Dx code: M17.11
+Notes: failed PT and injections. Routine scheduling OK.
+</pre></details></td></tr><tr><td>fax_11</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Kaiser Permanente</td><td>Kaiser Permanente</td><td>medium</td><td><span class=muted>Ins: Ka1ser Permanente</span><details><summary>fax</summary><pre>~~ RIVERBEND SP0RTS MED ~~  fx# 555-88l2
+Pt Nme: Kev1n Tran       D0B: O7/2l/l98O
+Ins: Ka1ser Permanente
+Dx: Lumbar radicu1opathy L5, foot drop deve1oping
+Priority: URGNT
+Referring: Dr. J0seph Lee
+</pre></details></td></tr><tr><td>fax_15</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Humana</td><td>Humana</td><td>medium</td><td><span class=muted>Coverage: Medicare Advantage (Humana)</span><details><summary>fax</summary><pre>==================== FAX COVER SHEET ====================
+FROM: Okafor Internal Medicine        TO: Heart Failure Clinic
+PAGES: 3    RE: referral
+This fax contains protected health information.
+=========================================================
+[page 2]
+Patient: Harold Simmons   DOB 10/10/1940
+Coverage: Medicare Advantage (Humana)
+Referring physician: Beatrice Okafor, MD
+Dx: Congestive heart failure, EF 25%, 8 lb weight gain this week, dyspneic at rest.
+STAT - patient symptomatic, please call to arrange same-day visit.
+</pre></details></td></tr><tr><td>fax_19</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>BCBS | Blue Cross Blue Shield</td><td>Blue Cross Blue Shield</td><td>medium</td><td><span class=muted>Ins: BCBS</span><details><summary>fax</summary><pre>RHEUM REFERRAL
+Pt: Mary-Kate Sullivan-Reyes     DOB 03/15/1970
+Ins: BCBS
+Ref: Ethan Brooks MD
+Dx: Seropositive rheumatoid arthritis, symmetric polyarthritis. Routine.
+</pre></details></td></tr><tr><td>fax_22</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>UnitedHealthcare | UHC</td><td>UnitedHealthcare</td><td>medium</td><td><span class=muted>Insurance: UHC</span><details><summary>fax</summary><pre>TO: Dr. Steven Hall, Cardiology        FROM: Dr. Jennifer Ross, Internal Medicine
+Patient: Marcus Johnson   DOB: 12/25/1977
+Insurance: UHC
+Reason: Uncontrolled hypertension on 3 agents, r/o secondary causes. Routine.
+</pre></details></td></tr><tr><td>fax_11</td><td>patient_name</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Kevin Tran</td><td>Kevin Tran</td><td>medium</td><td><span class=muted>Pt Nme: Kev1n Tran</span><details><summary>fax</summary><pre>~~ RIVERBEND SP0RTS MED ~~  fx# 555-88l2
+Pt Nme: Kev1n Tran       D0B: O7/2l/l98O
+Ins: Ka1ser Permanente
+Dx: Lumbar radicu1opathy L5, foot drop deve1oping
+Priority: URGNT
+Referring: Dr. J0seph Lee
+</pre></details></td></tr><tr><td>fax_17</td><td>patient_name</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>John Smith</td><td>John Smith</td><td>medium</td><td><span class=muted>re: SMITH JOHN A</span><details><summary>fax</summary><pre>re: SMITH JOHN A  dob 6/7/45  afib w RVR hr 150s  -&gt; STAT cardiology  ins: tricare for life  from Dr L. Nguyen</pre></details></td></tr><tr><td>fax_11</td><td>referring_provider</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Joseph Lee</td><td>Joseph Lee</td><td>medium</td><td><span class=muted>Referring: Dr. J0seph Lee</span><details><summary>fax</summary><pre>~~ RIVERBEND SP0RTS MED ~~  fx# 555-88l2
+Pt Nme: Kev1n Tran       D0B: O7/2l/l98O
+Ins: Ka1ser Permanente
+Dx: Lumbar radicu1opathy L5, foot drop deve1oping
+Priority: URGNT
+Referring: Dr. J0seph Lee
+</pre></details></td></tr><tr><td>fax_20</td><td>referring_provider</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Lisa Chang</td><td>Lisa Chang</td><td>medium</td><td><span class=muted>Dr. Lisa Chang - sleep study referral</span><details><summary>fax</summary><pre>[transcribed from handwritten referral]
+Patient: Frank Moore
+DOB: 0?/14/1962  [illegible]
+Insurance: Aetna
+Dr. Lisa Chang - sleep study referral
+Dx: Obstructive sleep apnea suspected, STOP-BANG 6. routine
+</pre></details></td></tr><tr><td>fax_08</td><td>urgency</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>urgent</td><td>urgent</td><td>medium</td><td><span class=muted>Priority:  [X] Routine ... *** per Dr Green: changed to URGENT - see note ***</span><details><summary>fax</summary><pre>REFERRAL REQUEST                         Cardiology
+Priority:  [X] Routine   [ ] Urgent   [ ] STAT
+   *** per Dr Green: changed to URGENT - see note ***
+Patient: David Kowalski    DOB: 5/30/55
+Insurance: Medicaid  #MC00451982
+Referring: Rachel Green, MD
+Reason: Exertional chest pain x 2 weeks, abnormal ECG (ST depression V4-V6).
+</pre></details></td></tr><tr><td>fax_11</td><td>urgency</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>urgent</td><td>urgent</td><td>medium</td><td><span class=muted>Priority: URGNT</span><details><summary>fax</summary><pre>~~ RIVERBEND SP0RTS MED ~~  fx# 555-88l2
+Pt Nme: Kev1n Tran       D0B: O7/2l/l98O
+Ins: Ka1ser Permanente
+Dx: Lumbar radicu1opathy L5, foot drop deve1oping
+Priority: URGNT
+Referring: Dr. J0seph Lee
+</pre></details></td></tr><tr><td>fax_21</td><td>urgency</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>urgent</td><td>urgent</td><td>medium</td><td><span class=muted>Comments: Please see ASAP - rapidly worsening vision in right eye over 3 days. (overrides header &#x27;ROUTINE OPHTHALMOLOGY REFERRAL FORM&#x27;)</span><details><summary>fax</summary><pre>ROUTINE OPHTHALMOLOGY REFERRAL FORM
+Patient: Ana Souza    DOB: 07/07/1963
+Insurance: Medicaid
+Referring: Paul Mercer, MD
+Dx: Diabetic retinopathy
+Comments: Please see ASAP - rapidly worsening vision in right eye over 3 days.
+</pre></details></td></tr></table><h2>Failures: haiku-careful</h2><ul><li>Correct, but sent to review (lost recall): <b>20</b></li><li>Wrong, but caught by review: <b>6</b></li><li>Wrong value auto-filled (slipped past review): <b>1</b></li><li>Missed: left empty though the fax has it: <b>1</b></li></ul><table><tr><th>fax</th><th>field</th><th>what went wrong</th><th>gold</th><th>model said</th><th>conf.</th><th>evidence / source</th></tr><tr><td>fax_13</td><td>insurance</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>Aetna Better Health</td><td>Aetna</td><td>high</td><td><span class=muted>Insurance: Aetna Better Health</span><details><summary>fax</summary><pre>PEDIATRIC ENT REFERRAL
+Child: Noah Patel        DOB: 09/05/2018
+Parent/Guardian: Ravi Patel (father)  ph 555-7711
+Insurance: Aetna Better Health
+Referring pediatrician: Megan Foster, MD
+Dx: Recurrent acute otitis media, 6 episodes in 12 months. Eval for tubes. Routine.
+</pre></details></td></tr><tr><td>fax_06</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Parkinson&#x27;s disease</td><td>Parkinson&#x27;s disease (suspected)</td><td>medium</td><td><span class=muted>resting tremor of the right hand, bradykinesia and shuffling gait that have progressed over the past year. I suspect Parkinson&#x27;s disease.</span><details><summary>fax</summary><pre>Dear Dr. Klein,
+
+I am writing to refer Mr. Thomas Becker (born March 9, 1949) for evaluation of a
+resting tremor of the right hand, bradykinesia and shuffling gait that have progressed
+over the past year. I suspect Parkinson&#x27;s disease. He is covered by Medicare Part B.
+
+Thank you for seeing him.
+
+Sincerely,
+Susan Patel, MD
+Oakridge Geriatrics
+</pre></details></td></tr><tr><td>fax_08</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>chest pain</td><td>exertional chest pain</td><td>medium</td><td><span class=muted>Reason: Exertional chest pain x 2 weeks, abnormal ECG (ST depression V4-V6).</span><details><summary>fax</summary><pre>REFERRAL REQUEST                         Cardiology
+Priority:  [X] Routine   [ ] Urgent   [ ] STAT
+   *** per Dr Green: changed to URGENT - see note ***
+Patient: David Kowalski    DOB: 5/30/55
+Insurance: Medicaid  #MC00451982
+Referring: Rachel Green, MD
+Reason: Exertional chest pain x 2 weeks, abnormal ECG (ST depression V4-V6).
+</pre></details></td></tr><tr><td>fax_10</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>osteoarthritis right knee | M17.11</td><td>right knee osteoarthritis</td><td>medium</td><td><span class=muted>Dx code: M17.11</span><details><summary>fax</summary><pre>ORTHO REFERRAL
+Name: Gerald Hughes            DOB: 12/02/1951
+Plan: Medicare / AARP supplement
+Ref provider: Nina Alvarez, MD
+Dx code: M17.11
+Notes: failed PT and injections. Routine scheduling OK.
+</pre></details></td></tr><tr><td>fax_11</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>lumbar radiculopathy</td><td>lumbar radiculopathy L5</td><td>medium</td><td><span class=muted>Dx: Lumbar radicu1opathy L5, foot drop deve1oping</span><details><summary>fax</summary><pre>~~ RIVERBEND SP0RTS MED ~~  fx# 555-88l2
+Pt Nme: Kev1n Tran       D0B: O7/2l/l98O
+Ins: Ka1ser Permanente
+Dx: Lumbar radicu1opathy L5, foot drop deve1oping
+Priority: URGNT
+Referring: Dr. J0seph Lee
+</pre></details></td></tr><tr><td>fax_14</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>pigmented lesion</td><td>changing pigmented lesion, r/o melanoma</td><td>medium</td><td><span class=muted>Changing pigmented lesion on left upper back, irregular borders, r/o melanoma.</span><details><summary>fax</summary><pre>DERMATOLOGY - PLEASE EXPEDITE
+Pt: Grace Liu   dob 2/28/79
+Ins: Anthem Blue Cross PPO
+From: Jordan Ellis, PA-C
+Changing pigmented lesion on left upper back, irregular borders, r/o melanoma.
+</pre></details></td></tr><tr><td>fax_20</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>obstructive sleep apnea</td><td>obstructive sleep apnea</td><td>medium</td><td><span class=muted>Dx: Obstructive sleep apnea suspected, STOP-BANG 6. routine</span><details><summary>fax</summary><pre>[transcribed from handwritten referral]
+Patient: Frank Moore
+DOB: 0?/14/1962  [illegible]
+Insurance: Aetna
+Dr. Lisa Chang - sleep study referral
+Dx: Obstructive sleep apnea suspected, STOP-BANG 6. routine
+</pre></details></td></tr><tr><td>fax_02</td><td>dob</td><td><span class='tag FN'>FN</span> Missed: left empty though the fax has it</td><td>1972-11-03</td><td><i class=muted>(empty)</i></td><td>high</td><td><span class=muted>D.O.B. 11/O3/1972</span><details><summary>fax</summary><pre>N0RTHSIDE PRIMARY CARE    fax 555-0192     pg 1/1
+REFERRAL  -  Endocrinology
+Pt: James O&#x27;Neill        D.O.B. 11/O3/1972
+lns: Blue Cross B1ue Shield   mbr XQJ88123
+Dx: Type 2 diabetes mellitus w/ peripheral neuropathy, A1c 10.2
+Pls see w/in 1 wk - poorly controlled despite 3 agents.
+Ref by: Priya Raman MD
+</pre></details></td></tr><tr><td>fax_05</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>1990-02-10</td><td><i class=muted>(empty)</i></td><td>low</td><td><span class=muted>Date of birth: 02/10/1990</span><details><summary>fax</summary><pre>Sent: 10/02/2026 09:14   From: CityHealth Clinic  To: Hematology
+Patient: Aisha Rahman
+Date of birth: 02/10/1990
+Coverage: UnitedHealthcare Choice Plus
+Referring clinician: Michael Ortiz, DO
+Indication: Iron deficiency anemia, Hgb 8.9, not tolerating oral iron. Routine referral for IV iron eval.
+</pre></details></td></tr><tr><td>fax_08</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>1955-05-30</td><td>1955-05-30</td><td>medium</td><td><span class=muted>DOB: 5/30/55</span><details><summary>fax</summary><pre>REFERRAL REQUEST                         Cardiology
+Priority:  [X] Routine   [ ] Urgent   [ ] STAT
+   *** per Dr Green: changed to URGENT - see note ***
+Patient: David Kowalski    DOB: 5/30/55
+Insurance: Medicaid  #MC00451982
+Referring: Rachel Green, MD
+Reason: Exertional chest pain x 2 weeks, abnormal ECG (ST depression V4-V6).
+</pre></details></td></tr><tr><td>fax_10</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>1951-12-02</td><td><i class=muted>(empty)</i></td><td>low</td><td><span class=muted>DOB: 12/02/1951</span><details><summary>fax</summary><pre>ORTHO REFERRAL
+Name: Gerald Hughes            DOB: 12/02/1951
+Plan: Medicare / AARP supplement
+Ref provider: Nina Alvarez, MD
+Dx code: M17.11
+Notes: failed PT and injections. Routine scheduling OK.
+</pre></details></td></tr><tr><td>fax_11</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>1980-07-21</td><td>1980-07-21</td><td>medium</td><td><span class=muted>D0B: O7/2l/l98O</span><details><summary>fax</summary><pre>~~ RIVERBEND SP0RTS MED ~~  fx# 555-88l2
+Pt Nme: Kev1n Tran       D0B: O7/2l/l98O
+Ins: Ka1ser Permanente
+Dx: Lumbar radicu1opathy L5, foot drop deve1oping
+Priority: URGNT
+Referring: Dr. J0seph Lee
+</pre></details></td></tr><tr><td>fax_12</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>1994-06-11</td><td><i class=muted>(empty)</i></td><td>low</td><td><span class=muted>DOB 06/11/1994</span><details><summary>fax</summary><pre>To: Endocrine Associates     From: Diaz Family Practice
+Patient: Emily Watson, DOB 06/11/1994
+Referring: Carlos Diaz, MD
+Reason: Hypothyroidism, TSH 14 on levothyroxine 100 mcg; dose titration and nodule f/u.
+Routine.
+</pre></details></td></tr><tr><td>fax_13</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>2018-09-05</td><td><i class=muted>(empty)</i></td><td>low</td><td><span class=muted>DOB: 09/05/2018</span><details><summary>fax</summary><pre>PEDIATRIC ENT REFERRAL
+Child: Noah Patel        DOB: 09/05/2018
+Parent/Guardian: Ravi Patel (father)  ph 555-7711
+Insurance: Aetna Better Health
+Referring pediatrician: Megan Foster, MD
+Dx: Recurrent acute otitis media, 6 episodes in 12 months. Eval for tubes. Routine.
+</pre></details></td></tr><tr><td>fax_15</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>1940-10-10</td><td><i class=muted>(empty)</i></td><td>low</td><td><span class=muted>DOB 10/10/1940</span><details><summary>fax</summary><pre>==================== FAX COVER SHEET ====================
+FROM: Okafor Internal Medicine        TO: Heart Failure Clinic
+PAGES: 3    RE: referral
+This fax contains protected health information.
+=========================================================
+[page 2]
+Patient: Harold Simmons   DOB 10/10/1940
+Coverage: Medicare Advantage (Humana)
+Referring physician: Beatrice Okafor, MD
+Dx: Congestive heart failure, EF 25%, 8 lb weight gain this week, dyspneic at rest.
+STAT - patient symptomatic, please call to arrange same-day visit.
+</pre></details></td></tr><tr><td>fax_17</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>1945-06-07</td><td><i class=muted>(empty)</i></td><td>low</td><td><span class=muted>dob 6/7/45</span><details><summary>fax</summary><pre>re: SMITH JOHN A  dob 6/7/45  afib w RVR hr 150s  -&gt; STAT cardiology  ins: tricare for life  from Dr L. Nguyen</pre></details></td></tr><tr><td>fax_02</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Blue Cross Blue Shield | BCBS</td><td>Blue Cross Blue Shield</td><td>medium</td><td><span class=muted>lns: Blue Cross B1ue Shield   mbr XQJ88123</span><details><summary>fax</summary><pre>N0RTHSIDE PRIMARY CARE    fax 555-0192     pg 1/1
+REFERRAL  -  Endocrinology
+Pt: James O&#x27;Neill        D.O.B. 11/O3/1972
+lns: Blue Cross B1ue Shield   mbr XQJ88123
+Dx: Type 2 diabetes mellitus w/ peripheral neuropathy, A1c 10.2
+Pls see w/in 1 wk - poorly controlled despite 3 agents.
+Ref by: Priya Raman MD
+</pre></details></td></tr><tr><td>fax_07</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Cigna</td><td>Cigna</td><td>medium</td><td><span class=muted>Insurance ___Cigna Open Access___</span><details><summary>fax</summary><pre>REFERRAL REQUEST                         Breast Health Center
+Priority:  [ ] Routine   [X] Urgent   [ ] STAT
+Patient name ______Linda Park_______   DOB ___1966-01-22___
+Insurance ___Cigna Open Access___
+Referring MD ___Kevin Wu___
+Diagnosis/Reason ___Palpable breast mass, left, 2 cm___
+</pre></details></td></tr><tr><td>fax_11</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Kaiser Permanente</td><td>Kaiser Permanente</td><td>medium</td><td><span class=muted>Ins: Ka1ser Permanente</span><details><summary>fax</summary><pre>~~ RIVERBEND SP0RTS MED ~~  fx# 555-88l2
+Pt Nme: Kev1n Tran       D0B: O7/2l/l98O
+Ins: Ka1ser Permanente
+Dx: Lumbar radicu1opathy L5, foot drop deve1oping
+Priority: URGNT
+Referring: Dr. J0seph Lee
+</pre></details></td></tr><tr><td>fax_22</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>UnitedHealthcare | UHC</td><td>UnitedHealthcare</td><td>medium</td><td><span class=muted>Insurance: UHC</span><details><summary>fax</summary><pre>TO: Dr. Steven Hall, Cardiology        FROM: Dr. Jennifer Ross, Internal Medicine
+Patient: Marcus Johnson   DOB: 12/25/1977
+Insurance: UHC
+Reason: Uncontrolled hypertension on 3 agents, r/o secondary causes. Routine.
+</pre></details></td></tr><tr><td>fax_04</td><td>patient_name</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Robert Fields</td><td>Robert Fields</td><td>medium</td><td><span class=muted>Re: Robert Fields</span><details><summary>fax</summary><pre>URGENT URGENT URGENT
+To: Pulmonary Clinic   From: Dr. Hannah Moss, Valley Urgent Care
+Re: Robert Fields
+Hx: COPD on home O2, now COPD exacerbation, SpO2 86% RA.
+Please see TODAY - STAT. Patient being sent over by family.
+Ins: Humana Gold Plus
+</pre></details></td></tr><tr><td>fax_11</td><td>patient_name</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Kevin Tran</td><td>Kevin Tran</td><td>medium</td><td><span class=muted>Pt Nme: Kev1n Tran</span><details><summary>fax</summary><pre>~~ RIVERBEND SP0RTS MED ~~  fx# 555-88l2
+Pt Nme: Kev1n Tran       D0B: O7/2l/l98O
+Ins: Ka1ser Permanente
+Dx: Lumbar radicu1opathy L5, foot drop deve1oping
+Priority: URGNT
+Referring: Dr. J0seph Lee
+</pre></details></td></tr><tr><td>fax_11</td><td>referring_provider</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Joseph Lee</td><td>Joseph Lee</td><td>medium</td><td><span class=muted>Referring: Dr. J0seph Lee</span><details><summary>fax</summary><pre>~~ RIVERBEND SP0RTS MED ~~  fx# 555-88l2
+Pt Nme: Kev1n Tran       D0B: O7/2l/l98O
+Ins: Ka1ser Permanente
+Dx: Lumbar radicu1opathy L5, foot drop deve1oping
+Priority: URGNT
+Referring: Dr. J0seph Lee
+</pre></details></td></tr><tr><td>fax_20</td><td>referring_provider</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Lisa Chang</td><td>Lisa Chang</td><td>medium</td><td><span class=muted>Dr. Lisa Chang - sleep study referral</span><details><summary>fax</summary><pre>[transcribed from handwritten referral]
+Patient: Frank Moore
+DOB: 0?/14/1962  [illegible]
+Insurance: Aetna
+Dr. Lisa Chang - sleep study referral
+Dx: Obstructive sleep apnea suspected, STOP-BANG 6. routine
+</pre></details></td></tr><tr><td>fax_24</td><td>referring_provider</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Sam Fischer</td><td>Sam Fischer</td><td>medium</td><td><span class=muted>From the office of Dr. Sam Fischer</span><details><summary>fax</summary><pre>FAX - page 1 of 4
+Re: Kenji Watanabe
+Dx: see attached records
+From the office of Dr. Sam Fischer
+</pre></details></td></tr><tr><td>fax_08</td><td>urgency</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>urgent</td><td>urgent</td><td>medium</td><td><span class=muted>Priority:  [X] Routine   [ ] Urgent   [ ] STAT
+   *** per Dr Green: changed to URGENT - see note ***</span><details><summary>fax</summary><pre>REFERRAL REQUEST                         Cardiology
+Priority:  [X] Routine   [ ] Urgent   [ ] STAT
+   *** per Dr Green: changed to URGENT - see note ***
+Patient: David Kowalski    DOB: 5/30/55
+Insurance: Medicaid  #MC00451982
+Referring: Rachel Green, MD
+Reason: Exertional chest pain x 2 weeks, abnormal ECG (ST depression V4-V6).
+</pre></details></td></tr><tr><td>fax_11</td><td>urgency</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>urgent</td><td>urgent</td><td>medium</td><td><span class=muted>Priority: URGNT</span><details><summary>fax</summary><pre>~~ RIVERBEND SP0RTS MED ~~  fx# 555-88l2
+Pt Nme: Kev1n Tran       D0B: O7/2l/l98O
+Ins: Ka1ser Permanente
+Dx: Lumbar radicu1opathy L5, foot drop deve1oping
+Priority: URGNT
+Referring: Dr. J0seph Lee
+</pre></details></td></tr><tr><td>fax_21</td><td>urgency</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>urgent</td><td>urgent</td><td>medium</td><td><span class=muted>ROUTINE OPHTHALMOLOGY REFERRAL FORM ... Comments: Please see ASAP - rapidly worsening vision in right eye over 3 days.</span><details><summary>fax</summary><pre>ROUTINE OPHTHALMOLOGY REFERRAL FORM
+Patient: Ana Souza    DOB: 07/07/1963
+Insurance: Medicaid
+Referring: Paul Mercer, MD
+Dx: Diabetic retinopathy
+Comments: Please see ASAP - rapidly worsening vision in right eye over 3 days.
+</pre></details></td></tr></table>
+</body></html>

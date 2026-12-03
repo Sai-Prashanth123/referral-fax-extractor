@@ -2,10 +2,17 @@
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
+import tempfile
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 
-import anthropic
+try:
+    import anthropic
+except ImportError:  # only needed for the "api" backend
+    anthropic = None
 
 FIELDS = ["patient_name", "dob", "referring_provider", "diagnosis", "urgency", "insurance"]
 
@@ -119,7 +126,60 @@ def extract(client: anthropic.Anthropic, fax_id: str, fax_text: str, *, model: s
                           error=f"stop_reason={response.stop_reason}")
 
     text = next(b.text for b in response.content if b.type == "text")
-    raw = json.loads(text)
+    fields = _to_fields(json.loads(text), review_threshold)
+    return Extraction(fax_id, fields, usage.input_tokens, usage.output_tokens, latency, cost)
+
+
+def extract_via_claude_cli(fax_id: str, fax_text: str, *, model: str, prompt: str,
+                           effort: str = "low", review_threshold: str = "high",
+                           timeout_s: int = 300) -> Extraction:
+    """Same extraction, but through the local Claude Code CLI (`claude -p`), which uses the
+    signed-in Claude subscription instead of an API key. Plugins, MCP servers, settings and
+    tools are switched off so the model sees only our prompt. Latency is the model/API time
+    Claude Code reports, not process start-up; cost is Claude Code's list-price estimate."""
+    cmd = [
+        _claude_exe(), "-p", "--output-format", "json", "--model", model, "--effort", effort,
+        "--no-session-persistence", "--tools", "", "--strict-mcp-config", "--setting-sources", "",
+        "--disable-slash-commands",
+        "--system-prompt", "You extract structured data from documents. Reply only with the requested JSON.",
+        "--json-schema", json.dumps(SCHEMA),
+    ]
+    start = time.perf_counter()
+    try:
+        proc = subprocess.run(cmd, input=PROMPTS[prompt].format(fax=fax_text), capture_output=True,
+                              text=True, encoding="utf-8", timeout=timeout_s, cwd=tempfile.gettempdir())
+    except (subprocess.TimeoutExpired, FileNotFoundError) as e:
+        return Extraction(fax_id, {}, latency_s=time.perf_counter() - start, error=f"{type(e).__name__}: {e}")
+    wall = time.perf_counter() - start
+    try:
+        out = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        return Extraction(fax_id, {}, latency_s=wall, error=f"exit {proc.returncode}: {(proc.stderr or proc.stdout)[:300]}")
+
+    u = out.get("usage") or {}
+    in_tok = u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0)
+    ext = Extraction(fax_id, {}, in_tok, u.get("output_tokens", 0),
+                     out.get("duration_api_ms", wall * 1000) / 1000, out.get("total_cost_usd", 0.0),
+                     extra={"wall_s": wall})
+    if out.get("is_error") or not out.get("structured_output"):
+        ext.error = f"{out.get('subtype')}: {str(out.get('result'))[:300]}"
+        return ext
+    ext.fields = _to_fields(out["structured_output"], review_threshold)
+    return ext
+
+
+def _claude_exe() -> str:
+    """On Windows, npm installs `claude` as a .cmd shim, which subprocess can't run directly
+    and which would mangle the JSON-schema argument via cmd.exe. Use the real binary."""
+    found = shutil.which("claude") or "claude"
+    if found.lower().endswith(".cmd"):
+        exe = Path(found).parent / "node_modules" / "@anthropic-ai" / "claude-code" / "bin" / "claude.exe"
+        if exe.exists():
+            return str(exe)
+    return found
+
+
+def _to_fields(raw: dict, review_threshold: str) -> dict:
     fields = {}
     for f in FIELDS:
         item = raw[f]
@@ -130,4 +190,4 @@ def extract(client: anthropic.Anthropic, fax_id: str, fax_text: str, *, model: s
             "evidence": item["evidence"],
             "needs_review": needs_review(item["confidence"], value, review_threshold),
         }
-    return Extraction(fax_id, fields, usage.input_tokens, usage.output_tokens, latency, cost)
+    return fields

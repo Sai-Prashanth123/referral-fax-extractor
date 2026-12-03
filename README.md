@@ -41,11 +41,18 @@ DOB, and a nearly empty fax.
 
 ## Run it
 
+Two ways to reach the model, set per config with `"backend"` in `configs.json`:
+
+| backend | needs | notes |
+|---|---|---|
+| `claude-cli` (default here) | [Claude Code](https://claude.com/claude-code) installed and signed in | Runs `claude -p` with plugins, MCP, settings and tools switched off. Uses your Claude plan, no API key. Latency is the model time Claude Code reports; cost is its list-price estimate. |
+| `api` | `ANTHROPIC_API_KEY` | Calls the Messages API directly with structured outputs. What you'd use in production. |
+
 ```bash
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=...            # PowerShell: $env:ANTHROPIC_API_KEY="..."
-python -m fax_extractor.run              # all configs in configs.json
+python -m fax_extractor.run                          # all configs in configs.json
 python -m fax_extractor.run --configs opus-careful haiku-careful
+python -m fax_extractor.run --backend api            # force the API for every config
 ```
 
 Writes `results/<config>.json` and `results/report.html`.
@@ -53,6 +60,33 @@ Writes `results/<config>.json` and `results/report.html`.
 No API key? `python -m fax_extractor.run --mock` runs the whole pipeline with a simulated
 model (random perturbations of the answer key). The report is marked as simulated; its
 numbers say nothing about any real model.
+
+## Results (2026-12-03, 24 faxes × 6 fields, run through Claude Code)
+
+| config | precision | recall | sent to review | wrong values auto-filled | est. cost / 24 faxes | model time / fax |
+|---|---|---|---|---|---|---|
+| opus-baseline | 89% | 86% | 17% | 13 | $0.48 | 4.1s |
+| opus-careful | **100%** | 81% | 18% | **0** | $0.58 | 4.1s |
+| haiku-careful | 99% | 80% | 19% | 1 | **$0.02** | **3.3s** |
+
+Full report with every failure: [`results/report.html`](results/report.html) (download and open it in a browser).
+
+What the failures show:
+
+- **The baseline prompt's errors are almost all format, not reading.** It gave dates as `07/14/1958`
+  instead of ISO and urgency as free text ("STAT - same-day visit requested"), with high
+  confidence. A downstream system would reject or misfile those. Spelling out formats and an
+  urgency enum removed every confidently wrong value.
+- **The careful prompt is over-cautious.** It made no auto-fill errors, but sent 25 *correct*
+  values to review, mostly on OCR-noisy faxes (all 6 fields on fax 11) and for normalizing
+  names like "UHC" → "UnitedHealthcare". Recall is now limited by confidence calibration, not
+  accuracy. That's the next thing to tune.
+- **Haiku is about 35× cheaper and nearly as safe, but drops dates of birth.** It left 7 DOBs
+  empty; 6 of those were flagged as low confidence, so review caught them. Its one slip was
+  "Aetna" for "Aetna Better Health" (a different plan).
+- **The traps held up:** no config confused the parent with the child, the recipient with
+  the referring doctor, or the fax date with the DOB. None of them auto-filled the
+  illegible DOB.
 
 ## Configs
 

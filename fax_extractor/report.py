@@ -44,7 +44,7 @@ def _comparison(runs):
         ("p90 latency / fax", lambda r: r["latency_p90_s"], lambda v: f"{v:.2f}s", min),
         ("API errors", lambda r: len(r["errors"]), str, None),
     ]
-    head = "".join(f"<th>{escape(r['name'])}<br><span class=muted>{escape(r['config']['model'])} · prompt={escape(r['config']['prompt'])}</span></th>" for r in runs)
+    head = "".join(f"<th>{escape(r['name'])}<br><span class=muted>{escape(r['config']['model'])} · prompt={escape(r['config']['prompt'])} · via {escape(r['config'].get('backend', 'api'))}</span></th>" for r in runs)
     body = ""
     for label, get, fmt, best in rows:
         vals = [get(r) for r in runs]

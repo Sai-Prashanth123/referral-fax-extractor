@@ -4,20 +4,23 @@
     "prompt": "baseline",
     "effort": "low",
     "review_threshold": "high",
-    "mock_error_rate": 0.22
+    "mock_error_rate": 0.22,
+    "backend": "claude-cli"
   },
   "opus-careful": {
     "model": "claude-opus-5-5",
     "prompt": "careful",
     "effort": "low",
     "review_threshold": "high",
-    "mock_error_rate": 0.10
+    "mock_error_rate": 0.1,
+    "backend": "claude-cli"
   },
   "haiku-careful": {
     "model": "claude-haiku-5-5",
     "prompt": "careful",
     "effort": "low",
     "review_threshold": "high",
-    "mock_error_rate": 0.16
+    "mock_error_rate": 0.16,
+    "backend": "claude-cli"
   }
 }

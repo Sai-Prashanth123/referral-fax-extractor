@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
 
-from .extract import FIELDS, Extraction, extract
+from .extract import FIELDS, Extraction, extract, extract_via_claude_cli
 from .report import write_report
 from .score import classify, summarize
 
@@ -50,13 +50,17 @@ def run_config(name: str, cfg: dict, faxes: dict, gold: dict, mock: bool, worker
     if mock:
         results = [mock_extract(fid, gold[fid], name, cfg.get("mock_error_rate", 0.15)) for fid in faxes]
     else:
-        import anthropic
-        client = anthropic.Anthropic()
+        kw = dict(model=cfg["model"], prompt=cfg["prompt"], effort=cfg.get("effort", "low"),
+                  review_threshold=cfg.get("review_threshold", "high"))
+        if cfg.get("backend", "api") == "claude-cli":
+            def one(fid):
+                return extract_via_claude_cli(fid, faxes[fid], **kw)
+        else:
+            import anthropic
+            client = anthropic.Anthropic()
 
-        def one(fid):
-            return extract(client, fid, faxes[fid], model=cfg["model"], prompt=cfg["prompt"],
-                           effort=cfg.get("effort", "low"),
-                           review_threshold=cfg.get("review_threshold", "high"))
+            def one(fid):
+                return extract(client, fid, faxes[fid], **kw)
         with ThreadPoolExecutor(max_workers=workers) as pool:
             results = list(pool.map(one, faxes))
 
@@ -89,11 +93,15 @@ def main() -> None:
     ap.add_argument("--mock", action="store_true", help="simulated model, no API calls")
     ap.add_argument("--limit", type=int, help="only the first N faxes")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--backend", choices=["api", "claude-cli"], help="override every config's backend")
     ap.add_argument("--out", default=str(ROOT / "results"))
     args = ap.parse_args()
 
     all_cfgs = json.loads((ROOT / "configs.json").read_text(encoding="utf-8"))
     names = args.configs or list(all_cfgs)
+    if args.backend:
+        for n in names:
+            all_cfgs[n]["backend"] = args.backend
     faxes, gold = load_dataset()
     if args.limit:
         faxes = dict(list(faxes.items())[: args.limit])

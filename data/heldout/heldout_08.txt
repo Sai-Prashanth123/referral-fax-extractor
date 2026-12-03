@@ -1,0 +1,4 @@
+Sunrise Urgent Care -> Pulmonology
+Patient: Janet Cole   DOB 12/12/1960
+Insurance: Humana
+Reason: Multilobar pneumonia, failing outpatient antibiotics, SpO2 89%. STAT.

@@ -1,0 +1,5 @@
+PULMONARY INTAKE
+PATIENT: NGUYEN, THANH       BIRTHDATE: 15-Jan-1992
+PAYER: Cigna HMO
+REFERRING: Rebecca Long, NP
+REASON: Moderate persistent asthma, 2 ED visits this year. Next available.

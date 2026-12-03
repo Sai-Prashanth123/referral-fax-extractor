@@ -1,0 +1,7 @@
+Centro de Salud Las Palmas - Referencia a Cardiologia
+Paciente: Luis Herrera
+Fecha de nacimiento: 11/03/1980 (dd/mm/aaaa)
+Seguro: Medi-Cal
+Medica que refiere: Dra. Carmen Ruiz
+Diagnostico: Hipertension arterial resistente
+Prioridad: rutina

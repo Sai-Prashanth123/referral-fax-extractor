@@ -1,0 +1,164 @@
+<!doctype html><html><head><meta charset=utf-8><title>Referral fax extraction - eval report</title>
+<style>
+body{font:14px/1.5 system-ui,sans-serif;max-width:1150px;margin:2rem auto;padding:0 1rem;color:#1d1d1f}
+h1{margin-bottom:.2rem} h2{margin-top:2.2rem;border-bottom:1px solid #ddd;padding-bottom:.3rem}
+table{border-collapse:collapse;width:100%;margin:.6rem 0} th,td{border:1px solid #e2e2e2;padding:.35rem .5rem;text-align:left;vertical-align:top}
+th{background:#f6f6f7} td.num{text-align:right;font-variant-numeric:tabular-nums}
+.best{background:#e6f4ea;font-weight:600} .warn{background:#fff4e5;border:1px solid #f3c27a;padding:.6rem .8rem;border-radius:6px}
+.tag{display:inline-block;padding:0 .4rem;border-radius:4px;font-size:12px}
+.FP{background:#fde7e9;color:#a1121f} .FN{background:#fff1d6;color:#8a5300} .TN{background:#eef;color:#334}
+pre{white-space:pre-wrap;background:#fafafa;border:1px solid #eee;padding:.5rem;margin:0;font-size:12px;max-height:240px;overflow:auto}
+details{margin:.3rem 0} summary{cursor:pointer} .muted{color:#666}
+</style></head><body>
+<h1>Referral fax extraction - eval report</h1>
+<p class=muted>12 synthetic faxes × 6 fields. A field is <b>auto-filled</b> when the model returns a value
+with high confidence; anything else goes to human review. Precision = auto-filled values that are right.
+Recall = real values that got auto-filled correctly.</p>
+
+<h2>Comparison</h2><table><tr><th></th><th>opus-careful<br><span class=muted>claude-opus-5-5 · prompt=careful · via claude-cli</span></th><th>opus-calibrated<br><span class=muted>claude-opus-5-5 · prompt=calibrated · via claude-cli</span></th><th>haiku-careful<br><span class=muted>claude-haiku-5-5 · prompt=careful · via claude-cli</span></th><th>haiku-calibrated<br><span class=muted>claude-haiku-5-5 · prompt=calibrated · via claude-cli</span></th></tr><tr><th>Precision (auto-filled & right)</th><td class='num best'>100%</td><td class='num best'>100%</td><td class='num best'>100%</td><td class='num best'>100%</td></tr><tr><th>Recall (real data auto-filled)</th><td class='num'>86%</td><td class='num best'>100%</td><td class='num'>77%</td><td class='num best'>100%</td></tr><tr><th>Raw accuracy (ignoring review)</th><td class='num best'>100%</td><td class='num best'>100%</td><td class='num'>94%</td><td class='num best'>100%</td></tr><tr><th>Sent to human review</th><td class='num'>15%</td><td class='num'>1%</td><td class='num'>24%</td><td class='num'>1%</td></tr><tr><th>Wrong values caught by review</th><td class='num'>0 / 0</td><td class='num'>0 / 0</td><td class='num'>4 / 4</td><td class='num'>0 / 0</td></tr><tr><th>Total cost (USD)</th><td class='num'>$0.2858</td><td class='num'>$0.3178</td><td class='num best'>$0.0086</td><td class='num'>$0.0096</td></tr><tr><th>Cost per fax (USD)</th><td class='num'>$0.02382</td><td class='num'>$0.02648</td><td class='num best'>$0.00072</td><td class='num'>$0.00080</td></tr><tr><th>Mean latency / fax</th><td class='num'>4.20s</td><td class='num'>3.62s</td><td class='num'>3.35s</td><td class='num best'>3.23s</td></tr><tr><th>p90 latency / fax</th><td class='num'>5.03s</td><td class='num'>3.97s</td><td class='num'>3.82s</td><td class='num best'>3.50s</td></tr><tr><th>API errors</th><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr></table>
+<h2>Per-field precision / recall</h2><table><tr><th rowspan=2>field</th><th colspan=3>opus-careful</th><th colspan=3>opus-calibrated</th><th colspan=3>haiku-careful</th><th colspan=3>haiku-calibrated</th></tr><tr><th>P</th><th>R</th><th>review</th><th>P</th><th>R</th><th>review</th><th>P</th><th>R</th><th>review</th><th>P</th><th>R</th><th>review</th></tr><tr><th>patient_name</th><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td><td class=num>100%</td><td class=num>92%</td><td class=num>8%</td><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td></tr><tr><th>dob</th><td class=num>100%</td><td class=num>55%</td><td class=num>50%</td><td class=num>100%</td><td class=num>100%</td><td class=num>8%</td><td class=num>100%</td><td class=num>45%</td><td class=num>58%</td><td class=num>100%</td><td class=num>100%</td><td class=num>8%</td></tr><tr><th>referring_provider</th><td class=num>100%</td><td class=num>91%</td><td class=num>8%</td><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td><td class=num>100%</td><td class=num>91%</td><td class=num>8%</td><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td></tr><tr><th>diagnosis</th><td class=num>100%</td><td class=num>92%</td><td class=num>8%</td><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td><td class=num>100%</td><td class=num>75%</td><td class=num>25%</td><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td></tr><tr><th>urgency</th><td class=num>100%</td><td class=num>82%</td><td class=num>17%</td><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td><td class=num>100%</td><td class=num>73%</td><td class=num>25%</td><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td></tr><tr><th>insurance</th><td class=num>100%</td><td class=num>92%</td><td class=num>8%</td><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td><td class=num>100%</td><td class=num>83%</td><td class=num>17%</td><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td></tr></table>
+<h2>Failures: opus-careful</h2><ul><li>Correct, but sent to review (lost recall): <b>10</b></li></ul><table><tr><th>fax</th><th>field</th><th>what went wrong</th><th>gold</th><th>model said</th><th>conf.</th><th>evidence / source</th></tr><tr><td>heldout_04</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>macular degeneration</td><td>age-related macular degeneration</td><td>medium</td><td><span class=muted>Fundus exam shows drusen; I suspect age-related macular degeneration.</span><details><summary>fax</summary><pre>Dear Dr. Ford,
+
+Please evaluate Ms. Dorothy Evans, born 21 June 1938, who reports progressive central
+vision loss in both eyes. Fundus exam shows drusen; I suspect age-related macular
+degeneration. She has Medicare with a Humana supplement... correction, Medicare only.
+
+Kind regards,
+Victor Shah, MD
+</pre></details></td></tr><tr><td>heldout_01</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>1957-03-02</td><td>1957-03-02</td><td>low</td><td><span class=muted>DOB: 03/02/1957</span><details><summary>fax</summary><pre>Brookfield Primary Care - REFERRAL
+Patient: Helen Brooks      DOB: 03/02/1957
+Insurance: Medicare  MBI 3HW8-QP2-LL91
+Referring: Ivan Petrov, MD
+Reason: Osteoporosis, T-score -3.1, compression fracture T12. Routine.
+</pre></details></td></tr><tr><td>heldout_02</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>1969-10-31</td><td>1969-10-31</td><td>medium</td><td><span class=muted>DOB l0/3l/1969</span><details><summary>fax</summary><pre>UR0L0GY REFERRAL   pg l/l
+Pt: Car1os Mendez     DOB l0/3l/1969
+Ins: Un1tedHealthcare
+Dx: Kidney st0nes, recurrent, 7mm L ureteral st0ne
+Pls see within l week
+Ref: Dr. Amy Sch0ll
+</pre></details></td></tr><tr><td>heldout_05</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>2015-11-08</td><td>2015-11-08</td><td>medium</td><td><span class=muted>DOB: 11/08/2015</span><details><summary>fax</summary><pre>PEDIATRIC SURGERY REFERRAL
+Priority: [ ] Routine  [ ] Urgent  [X] STAT
+Patient: Leo Fischer   DOB: 11/08/2015
+Parent: Maria Fischer (mother)
+Insurance: Medicaid
+Referring: Dr. Grace Owens
+Dx: RLQ pain, fever, suspected appendicitis
+</pre></details></td></tr><tr><td>heldout_06</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>1975-04-03</td><td>1975-04-03</td><td>medium</td><td><span class=muted>DOB: 04/03/1975</span><details><summary>fax</summary><pre>Date sent: 03/04/2026      From: Price Family Medicine
+Patient: Raj Malhotra
+DOB: 04/03/1975
+Insurance: Aetna PPO
+Referring clinician: Ellen Price, MD
+Reason: Gout, 4 flares this year on allopurinol. Routine rheumatology referral.
+</pre></details></td></tr><tr><td>heldout_09</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>1952-04-05</td><td>1952-04-05</td><td>low</td><td><span class=muted>dob 4/5/52</span><details><summary>fax</summary><pre>re: WILLIAMS, ROBERT  dob 4/5/52  new onset seizure x2  -&gt; neuro URGENT  ins medicare  from Dr K Brennan</pre></details></td></tr><tr><td>heldout_04</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Medicare</td><td>Medicare</td><td>medium</td><td><span class=muted>She has Medicare with a Humana supplement... correction, Medicare only.</span><details><summary>fax</summary><pre>Dear Dr. Ford,
+
+Please evaluate Ms. Dorothy Evans, born 21 June 1938, who reports progressive central
+vision loss in both eyes. Fundus exam shows drusen; I suspect age-related macular
+degeneration. She has Medicare with a Humana supplement... correction, Medicare only.
+
+Kind regards,
+Victor Shah, MD
+</pre></details></td></tr><tr><td>heldout_02</td><td>referring_provider</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Amy Scholl</td><td>Amy Scholl</td><td>medium</td><td><span class=muted>Ref: Dr. Amy Sch0ll</span><details><summary>fax</summary><pre>UR0L0GY REFERRAL   pg l/l
+Pt: Car1os Mendez     DOB l0/3l/1969
+Ins: Un1tedHealthcare
+Dx: Kidney st0nes, recurrent, 7mm L ureteral st0ne
+Pls see within l week
+Ref: Dr. Amy Sch0ll
+</pre></details></td></tr><tr><td>heldout_10</td><td>urgency</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>routine</td><td>routine</td><td>medium</td><td><span class=muted>treatment naive. routine</span><details><summary>fax</summary><pre>[transcribed from handwritten form]
+Patient: Paula Reyes
+DOB: 1?/0?/1971 [smudged]
+Insurance: Medicaid
+Referring: Dr. Simon Clarke
+Dx: Chronic hepatitis C, genotype 1a, treatment naive. routine
+</pre></details></td></tr><tr><td>heldout_11</td><td>urgency</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>stat</td><td>stat</td><td>medium</td><td><span class=muted>ROUTINE PULMONARY REFERRAL ... ** Upgraded to STAT by on-call physician 14:20 **</span><details><summary>fax</summary><pre>ROUTINE PULMONARY REFERRAL
+Patient: George Adams   DOB: 09/09/1949
+Insurance: Medicare
+Referring: Hana Sato, MD
+Dx: Suspected pulmonary embolism - pleuritic pain, HR 118, D-dimer elevated
+** Upgraded to STAT by on-call physician 14:20 **
+</pre></details></td></tr></table><h2>Failures: opus-calibrated</h2><p>No failures.</p><h2>Failures: haiku-careful</h2><ul><li>Correct, but sent to review (lost recall): <b>12</b></li><li>Wrong, but caught by review: <b>4</b></li></ul><table><tr><th>fax</th><th>field</th><th>what went wrong</th><th>gold</th><th>model said</th><th>conf.</th><th>evidence / source</th></tr><tr><td>heldout_04</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>macular degeneration</td><td>age-related macular degeneration</td><td>medium</td><td><span class=muted>Fundus exam shows drusen; I suspect age-related macular degeneration.</span><details><summary>fax</summary><pre>Dear Dr. Ford,
+
+Please evaluate Ms. Dorothy Evans, born 21 June 1938, who reports progressive central
+vision loss in both eyes. Fundus exam shows drusen; I suspect age-related macular
+degeneration. She has Medicare with a Humana supplement... correction, Medicare only.
+
+Kind regards,
+Victor Shah, MD
+</pre></details></td></tr><tr><td>heldout_09</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>seizure</td><td>new onset seizures</td><td>medium</td><td><span class=muted>new onset seizure x2</span><details><summary>fax</summary><pre>re: WILLIAMS, ROBERT  dob 4/5/52  new onset seizure x2  -&gt; neuro URGENT  ins medicare  from Dr K Brennan</pre></details></td></tr><tr><td>heldout_11</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>pulmonary embolism</td><td>pulmonary embolism (suspected)</td><td>medium</td><td><span class=muted>Dx: Suspected pulmonary embolism - pleuritic pain, HR 118, D-dimer elevated</span><details><summary>fax</summary><pre>ROUTINE PULMONARY REFERRAL
+Patient: George Adams   DOB: 09/09/1949
+Insurance: Medicare
+Referring: Hana Sato, MD
+Dx: Suspected pulmonary embolism - pleuritic pain, HR 118, D-dimer elevated
+** Upgraded to STAT by on-call physician 14:20 **
+</pre></details></td></tr><tr><td>heldout_01</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>1957-03-02</td><td>1957-03-02</td><td>medium</td><td><span class=muted>DOB: 03/02/1957</span><details><summary>fax</summary><pre>Brookfield Primary Care - REFERRAL
+Patient: Helen Brooks      DOB: 03/02/1957
+Insurance: Medicare  MBI 3HW8-QP2-LL91
+Referring: Ivan Petrov, MD
+Reason: Osteoporosis, T-score -3.1, compression fracture T12. Routine.
+</pre></details></td></tr><tr><td>heldout_02</td><td>dob</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>1969-10-31</td><td>1969-10-31</td><td>medium</td><td><span class=muted>DOB l0/3l/1969</span><details><summary>fax</summary><pre>UR0L0GY REFERRAL   pg l/l
+Pt: Car1os Mendez     DOB l0/3l/1969
+Ins: Un1tedHealthcare
+Dx: Kidney st0nes, recurrent, 7mm L ureteral st0ne
+Pls see within l week
+Ref: Dr. Amy Sch0ll
+</pre></details></td></tr><tr><td>heldout_05</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>2015-11-08</td><td><i class=muted>(empty)</i></td><td>medium</td><td><span class=muted>DOB: 11/08/2015</span><details><summary>fax</summary><pre>PEDIATRIC SURGERY REFERRAL
+Priority: [ ] Routine  [ ] Urgent  [X] STAT
+Patient: Leo Fischer   DOB: 11/08/2015
+Parent: Maria Fischer (mother)
+Insurance: Medicaid
+Referring: Dr. Grace Owens
+Dx: RLQ pain, fever, suspected appendicitis
+</pre></details></td></tr><tr><td>heldout_06</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>1975-04-03</td><td><i class=muted>(empty)</i></td><td>low</td><td><span class=muted>DOB: 04/03/1975</span><details><summary>fax</summary><pre>Date sent: 03/04/2026      From: Price Family Medicine
+Patient: Raj Malhotra
+DOB: 04/03/1975
+Insurance: Aetna PPO
+Referring clinician: Ellen Price, MD
+Reason: Gout, 4 flares this year on allopurinol. Routine rheumatology referral.
+</pre></details></td></tr><tr><td>heldout_08</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>1960-12-12</td><td><i class=muted>(empty)</i></td><td>low</td><td><span class=muted>DOB 12/12/1960</span><details><summary>fax</summary><pre>Sunrise Urgent Care -&gt; Pulmonology
+Patient: Janet Cole   DOB 12/12/1960
+Insurance: Humana
+Reason: Multilobar pneumonia, failing outpatient antibiotics, SpO2 89%. STAT.
+</pre></details></td></tr><tr><td>heldout_09</td><td>dob</td><td><span class='tag FN'>FN</span> Wrong, but caught by review</td><td>1952-04-05</td><td><i class=muted>(empty)</i></td><td>low</td><td><span class=muted>dob 4/5/52</span><details><summary>fax</summary><pre>re: WILLIAMS, ROBERT  dob 4/5/52  new onset seizure x2  -&gt; neuro URGENT  ins medicare  from Dr K Brennan</pre></details></td></tr><tr><td>heldout_02</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>UnitedHealthcare | UHC</td><td>UnitedHealthcare</td><td>medium</td><td><span class=muted>Ins: Un1tedHealthcare</span><details><summary>fax</summary><pre>UR0L0GY REFERRAL   pg l/l
+Pt: Car1os Mendez     DOB l0/3l/1969
+Ins: Un1tedHealthcare
+Dx: Kidney st0nes, recurrent, 7mm L ureteral st0ne
+Pls see within l week
+Ref: Dr. Amy Sch0ll
+</pre></details></td></tr><tr><td>heldout_04</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Medicare</td><td>Medicare</td><td>medium</td><td><span class=muted>She has Medicare with a Humana supplement... correction, Medicare only.</span><details><summary>fax</summary><pre>Dear Dr. Ford,
+
+Please evaluate Ms. Dorothy Evans, born 21 June 1938, who reports progressive central
+vision loss in both eyes. Fundus exam shows drusen; I suspect age-related macular
+degeneration. She has Medicare with a Humana supplement... correction, Medicare only.
+
+Kind regards,
+Victor Shah, MD
+</pre></details></td></tr><tr><td>heldout_02</td><td>patient_name</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Carlos Mendez</td><td>Carlos Mendez</td><td>medium</td><td><span class=muted>Pt: Car1os Mendez</span><details><summary>fax</summary><pre>UR0L0GY REFERRAL   pg l/l
+Pt: Car1os Mendez     DOB l0/3l/1969
+Ins: Un1tedHealthcare
+Dx: Kidney st0nes, recurrent, 7mm L ureteral st0ne
+Pls see within l week
+Ref: Dr. Amy Sch0ll
+</pre></details></td></tr><tr><td>heldout_02</td><td>referring_provider</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Amy Scholl</td><td>Amy Scholl</td><td>medium</td><td><span class=muted>Ref: Dr. Amy Sch0ll</span><details><summary>fax</summary><pre>UR0L0GY REFERRAL   pg l/l
+Pt: Car1os Mendez     DOB l0/3l/1969
+Ins: Un1tedHealthcare
+Dx: Kidney st0nes, recurrent, 7mm L ureteral st0ne
+Pls see within l week
+Ref: Dr. Amy Sch0ll
+</pre></details></td></tr><tr><td>heldout_02</td><td>urgency</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>urgent</td><td>urgent</td><td>medium</td><td><span class=muted>Pls see within l week</span><details><summary>fax</summary><pre>UR0L0GY REFERRAL   pg l/l
+Pt: Car1os Mendez     DOB l0/3l/1969
+Ins: Un1tedHealthcare
+Dx: Kidney st0nes, recurrent, 7mm L ureteral st0ne
+Pls see within l week
+Ref: Dr. Amy Sch0ll
+</pre></details></td></tr><tr><td>heldout_03</td><td>urgency</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>routine</td><td>routine</td><td>medium</td><td><span class=muted>Next available.</span><details><summary>fax</summary><pre>PULMONARY INTAKE
+PATIENT: NGUYEN, THANH       BIRTHDATE: 15-Jan-1992
+PAYER: Cigna HMO
+REFERRING: Rebecca Long, NP
+REASON: Moderate persistent asthma, 2 ED visits this year. Next available.
+</pre></details></td></tr><tr><td>heldout_11</td><td>urgency</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>stat</td><td>stat</td><td>medium</td><td><span class=muted>ROUTINE PULMONARY REFERRAL ... ** Upgraded to STAT by on-call physician 14:20 **</span><details><summary>fax</summary><pre>ROUTINE PULMONARY REFERRAL
+Patient: George Adams   DOB: 09/09/1949
+Insurance: Medicare
+Referring: Hana Sato, MD
+Dx: Suspected pulmonary embolism - pleuritic pain, HR 118, D-dimer elevated
+** Upgraded to STAT by on-call physician 14:20 **
+</pre></details></td></tr></table><h2>Failures: haiku-calibrated</h2><p>No failures.</p>
+</body></html>

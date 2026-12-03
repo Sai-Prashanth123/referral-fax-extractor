@@ -22,5 +22,21 @@
     "review_threshold": "high",
     "mock_error_rate": 0.16,
     "backend": "claude-cli"
+  },
+  "opus-calibrated": {
+    "model": "claude-opus-5-5",
+    "prompt": "calibrated",
+    "effort": "low",
+    "review_threshold": "high",
+    "mock_error_rate": 0.1,
+    "backend": "claude-cli"
+  },
+  "haiku-calibrated": {
+    "model": "claude-haiku-5-5",
+    "prompt": "calibrated",
+    "effort": "low",
+    "review_threshold": "high",
+    "mock_error_rate": 0.14,
+    "backend": "claude-cli"
   }
 }

@@ -61,43 +61,74 @@ No API key? `python -m fax_extractor.run --mock` runs the whole pipeline with a 
 model (random perturbations of the answer key). The report is marked as simulated; its
 numbers say nothing about any real model.
 
-## Results (2026-12-03, 24 faxes × 6 fields, run through Claude Code)
+## Results (2026-12-03, run through Claude Code)
 
-| config | precision | recall | sent to review | wrong values auto-filled | est. cost / 24 faxes | model time / fax |
+Two fax sets: **24 tuning faxes** (prompts were changed by looking at these) and **12 held-out
+faxes** (`data/heldout/`, written before any tuning and never used to change a prompt). The
+held-out numbers are the ones to trust.
+
+### Held-out faxes (12 × 6 fields)
+
+| config | precision | recall | sent to review | correct values sent to review | est. cost | model time / fax |
+|---|---|---|---|---|---|---|
+| opus-careful | 100% | 86% | 15% | 11 | $0.29 | 4.2s |
+| **opus-calibrated** | **100%** | **100%** | 1% | 1 | $0.32 | 3.6s |
+| haiku-careful | 100% | 77% | 24% | 13 | $0.009 | 3.4s |
+| **haiku-calibrated** | **100%** | **100%** | 1% | 1 | **$0.010** | **3.2s** |
+
+### Tuning faxes (24 × 6 fields)
+
+| config | precision | recall | sent to review | wrong values auto-filled | est. cost | model time / fax |
 |---|---|---|---|---|---|---|
 | opus-baseline | 89% | 86% | 17% | 13 | $0.48 | 4.1s |
-| opus-careful | **100%** | 81% | 18% | **0** | $0.58 | 4.1s |
-| haiku-careful | 99% | 80% | 19% | 1 | **$0.02** | **3.3s** |
+| opus-careful | 100% | 81% | 18% | 0 | $0.58 | 4.1s |
+| **opus-calibrated** | **100%** | **97%** | 3% | **0** | $0.65 | 3.9s |
+| haiku-careful | 99% | 80% | 19% | 1 | $0.017 | 3.3s |
+| haiku-calibrated | 99% | 96% | 5% | 1 | $0.020 | 3.3s |
 
-Full report with every failure: [`results/report.html`](results/report.html) (download and open it in a browser).
+Full reports with every failure: [`results/report.html`](results/report.html) and
+[`results/heldout/report.html`](results/heldout/report.html) (download and open in a browser).
+This is one run per config on a small set, so treat differences of a point or two as noise.
 
-What the failures show:
+### What changed, and why
 
-- **The baseline prompt's errors are almost all format, not reading.** It gave dates as `07/14/1958`
-  instead of ISO and urgency as free text ("STAT - same-day visit requested"), with high
-  confidence. A downstream system would reject or misfile those. Spelling out formats and an
-  urgency enum removed every confidently wrong value.
-- **The careful prompt is over-cautious.** It made no auto-fill errors, but sent 25 *correct*
-  values to review, mostly on OCR-noisy faxes (all 6 fields on fax 11) and for normalizing
-  names like "UHC" → "UnitedHealthcare". Recall is now limited by confidence calibration, not
-  accuracy. That's the next thing to tune.
-- **Haiku is about 35× cheaper and nearly as safe, but drops dates of birth.** It left 7 DOBs
-  empty; 6 of those were flagged as low confidence, so review caught them. Its one slip was
-  "Aetna" for "Aetna Better Health" (a different plan).
-- **The traps held up:** no config confused the parent with the child, the recipient with
-  the referring doctor, or the fax date with the DOB. None of them auto-filled the
-  illegible DOB.
+1. **baseline → careful: fix formats.** The baseline prompt's errors were almost all format:
+   dates as `07/14/1958`, urgency as free text, with high confidence. Spelling out ISO dates and
+   a routine / urgent / stat enum removed every confidently wrong value.
+2. **careful → calibrated: fix confidence.** The careful prompt was right but timid. It sent
+   25 correct values to review on the tuning set, mostly where it had cleaned something up
+   (OCR swaps, "UHC" → "UnitedHealthcare", reordering "LAST, FIRST"). Its "leave the DOB empty
+   if any digit is ambiguous" rule also made Haiku drop dates like `l0/3l/1969`. The calibrated
+   prompt says confidence is about whether the *final value* is right, not how messy the fax
+   is. It defines what medium and low are for, treats letters inside numbers as OCR swaps, and
+   reads unlabeled slashed dates as US MM/DD/YYYY.
+3. **One regression, caught and fixed.** The first calibrated draft told the model a condition
+   marked "suspected or r/o" could be high confidence. Both models then auto-filled
+   "suspected melanoma" for a fax that said "pigmented lesion, r/o melanoma". "Rule out" means
+   it's *not* diagnosed. The prompt now says so explicitly.
+
+### What still fails
+
+- **Insurance product names** (tuning set): both models are unsure whether "Humana Gold Plus" or
+  "Cigna Open Access" should be shortened to the payer, so they send it to review. That's
+  harmless, but it's the main source of remaining review load.
+- **Haiku dropped laterality once:** "knee osteoarthritis" for ICD M17.11 (right knee), with
+  high confidence. That's its only auto-filled error.
+- **Grader fix:** "new onset seizures" was first scored wrong against "seizure". The scorer now
+  treats plurals as the same word (covered by a test).
 
 ## Configs
 
-`configs.json` defines what gets compared. Default: `baseline` vs `careful` prompt on Claude
-Opus 5.5, plus the `careful` prompt on Claude Haiku 5.5. Prompts are in
+`configs.json` defines what gets compared: the `baseline`, `careful` and `calibrated` prompts
+on Claude Opus 5.5, and `careful` and `calibrated` on Claude Haiku 5.5. Run the held-out set with
+`--dataset heldout`; `--reuse` skips configs whose saved results match (and re-scores them). Prompts are in
 `fax_extractor/extract.py`. Prices used for cost are in `PRICING` in the same file.
 
 ## Layout
 
 ```
-data/make_dataset.py   faxes + answer key (regenerate with: python data/make_dataset.py)
+data/make_dataset.py   24 tuning faxes + answer key
+data/make_heldout.py   12 held-out faxes + answer key
 fax_extractor/extract.py   prompts, JSON schema, API call, review flag
 fax_extractor/score.py     field matching, precision/recall, failure reasons
 fax_extractor/report.py    HTML report

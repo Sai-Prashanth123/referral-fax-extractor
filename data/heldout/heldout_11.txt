@@ -1,0 +1,6 @@
+ROUTINE PULMONARY REFERRAL
+Patient: George Adams   DOB: 09/09/1949
+Insurance: Medicare
+Referring: Hana Sato, MD
+Dx: Suspected pulmonary embolism - pleuritic pain, HR 118, D-dimer elevated
+** Upgraded to STAT by on-call physician 14:20 **

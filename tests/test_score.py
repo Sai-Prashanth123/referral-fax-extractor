@@ -31,6 +31,9 @@ def test_matching_rules():
     assert matches("diagnosis", "Type 2 diabetes mellitus with neuropathy", "type 2 diabetes")
     assert not matches("dob", "1990-10-02", "1990-02-10")
     assert matches("urgency", "Urgent", "urgent")
+    assert matches("diagnosis", "new onset seizures", "seizure")
+    assert matches("diagnosis", "kidney stones", "kidney stones")
+    assert not matches("diagnosis", "suspected melanoma", "pigmented lesion")
 
 
 def test_outcomes():

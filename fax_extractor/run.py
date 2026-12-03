@@ -21,9 +21,16 @@ from .score import classify, summarize
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def load_dataset():
-    gold = json.loads((ROOT / "data" / "gold.json").read_text(encoding="utf-8"))
-    faxes = {fid: (ROOT / "data" / "faxes" / f"{fid}.txt").read_text(encoding="utf-8") for fid in gold}
+DATASETS = {
+    "tune": ("faxes", "gold.json"),        # the 24 faxes prompts are tuned against
+    "heldout": ("heldout", "gold_heldout.json"),  # 12 faxes never looked at while tuning
+}
+
+
+def load_dataset(name: str = "tune"):
+    folder, gold_file = DATASETS[name]
+    gold = json.loads((ROOT / "data" / gold_file).read_text(encoding="utf-8"))
+    faxes = {fid: (ROOT / "data" / folder / f"{fid}.txt").read_text(encoding="utf-8") for fid in gold}
     return faxes, gold
 
 
@@ -91,8 +98,11 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--configs", nargs="*", help="config names from configs.json (default: all)")
     ap.add_argument("--mock", action="store_true", help="simulated model, no API calls")
+    ap.add_argument("--dataset", choices=["tune", "heldout"], default="tune")
     ap.add_argument("--limit", type=int, help="only the first N faxes")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--reuse", action="store_true",
+                    help="reuse results/<config>.json when it exists for the same config and faxes")
     ap.add_argument("--backend", choices=["api", "claude-cli"], help="override every config's backend")
     ap.add_argument("--out", default=str(ROOT / "results"))
     args = ap.parse_args()
@@ -102,7 +112,7 @@ def main() -> None:
     if args.backend:
         for n in names:
             all_cfgs[n]["backend"] = args.backend
-    faxes, gold = load_dataset()
+    faxes, gold = load_dataset(args.dataset)
     if args.limit:
         faxes = dict(list(faxes.items())[: args.limit])
         gold = {k: gold[k] for k in faxes}
@@ -111,7 +121,19 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     runs = []
     for name in names:
-        print(f"running {name} on {len(faxes)} faxes{' (MOCK)' if args.mock else ''}...")
+        prev = out / f"{name}.json"
+        if args.reuse and prev.exists():
+            old = json.loads(prev.read_text(encoding="utf-8"))
+            if old["config"] == all_cfgs[name] and old["mock"] == args.mock and                     sorted(e["fax_id"] for e in old["extractions"]) == sorted(faxes):
+                print(f"reusing {prev} (re-scored)")
+                outcomes = [classify(e["fax_id"], f, gold[e["fax_id"]][f], e["fields"].get(f))
+                            for e in old["extractions"] for f in FIELDS]
+                old["metrics"] = summarize(outcomes)
+                old["outcomes"] = [asdict(o) for o in outcomes]
+                prev.write_text(json.dumps(old, indent=2, default=str), encoding="utf-8")
+                runs.append(old)
+                continue
+        print(f"running {name} on {len(faxes)} faxes{' (MOCK)' if args.mock else ''}...", flush=True)
         run = run_config(name, all_cfgs[name], faxes, gold, args.mock, args.workers)
         (out / f"{name}.json").write_text(json.dumps(run, indent=2, default=str), encoding="utf-8")
         m = run["metrics"]["ALL"]
@@ -119,7 +141,7 @@ def main() -> None:
         r = f"{m['recall']:.0%}" if m["recall"] is not None else "-"
         print(f"  precision {p}  recall {r}  review {m['review_rate']:.0%}  "
               f"cost ${run['cost_usd']:.4f}  mean latency {run['latency_mean_s']:.1f}s  "
-              f"errors {len(run['errors'])}")
+              f"errors {len(run['errors'])}", flush=True)
         runs.append(run)
 
     report = write_report(runs, faxes, out / "report.html")

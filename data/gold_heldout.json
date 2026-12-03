@@ -1,0 +1,107 @@
+{
+  "heldout_01": {
+    "patient_name": "Helen Brooks",
+    "dob": "1957-03-02",
+    "referring_provider": "Ivan Petrov",
+    "diagnosis": "osteoporosis",
+    "urgency": "routine",
+    "insurance": "Medicare"
+  },
+  "heldout_02": {
+    "patient_name": "Carlos Mendez",
+    "dob": "1969-10-31",
+    "referring_provider": "Amy Scholl",
+    "diagnosis": "kidney stones",
+    "urgency": "urgent",
+    "insurance": [
+      "UnitedHealthcare",
+      "UHC"
+    ]
+  },
+  "heldout_03": {
+    "patient_name": "Thanh Nguyen",
+    "dob": "1992-01-15",
+    "referring_provider": "Rebecca Long",
+    "diagnosis": "asthma",
+    "urgency": "routine",
+    "insurance": "Cigna"
+  },
+  "heldout_04": {
+    "patient_name": "Dorothy Evans",
+    "dob": "1938-06-21",
+    "referring_provider": "Victor Shah",
+    "diagnosis": "macular degeneration",
+    "urgency": null,
+    "insurance": "Medicare"
+  },
+  "heldout_05": {
+    "patient_name": "Leo Fischer",
+    "dob": "2015-11-08",
+    "referring_provider": "Grace Owens",
+    "diagnosis": "appendicitis",
+    "urgency": "stat",
+    "insurance": "Medicaid"
+  },
+  "heldout_06": {
+    "patient_name": "Raj Malhotra",
+    "dob": "1975-04-03",
+    "referring_provider": "Ellen Price",
+    "diagnosis": "gout",
+    "urgency": "routine",
+    "insurance": "Aetna"
+  },
+  "heldout_07": {
+    "patient_name": "Tyler Brooks",
+    "dob": "1986-08-30",
+    "referring_provider": "Nora Quinn",
+    "diagnosis": "ACL tear",
+    "urgency": "urgent",
+    "insurance": [
+      "BCBS",
+      "Blue Cross Blue Shield"
+    ]
+  },
+  "heldout_08": {
+    "patient_name": "Janet Cole",
+    "dob": "1960-12-12",
+    "referring_provider": null,
+    "diagnosis": "pneumonia",
+    "urgency": "stat",
+    "insurance": "Humana"
+  },
+  "heldout_09": {
+    "patient_name": "Robert Williams",
+    "dob": "1952-04-05",
+    "referring_provider": "K Brennan",
+    "diagnosis": "seizure",
+    "urgency": "urgent",
+    "insurance": "Medicare"
+  },
+  "heldout_10": {
+    "patient_name": "Paula Reyes",
+    "dob": null,
+    "referring_provider": "Simon Clarke",
+    "diagnosis": "hepatitis C",
+    "urgency": "routine",
+    "insurance": "Medicaid"
+  },
+  "heldout_11": {
+    "patient_name": "George Adams",
+    "dob": "1949-09-09",
+    "referring_provider": "Hana Sato",
+    "diagnosis": "pulmonary embolism",
+    "urgency": "stat",
+    "insurance": "Medicare"
+  },
+  "heldout_12": {
+    "patient_name": "Luis Herrera",
+    "dob": "1980-03-11",
+    "referring_provider": "Carmen Ruiz",
+    "diagnosis": [
+      "hypertension",
+      "hipertension"
+    ],
+    "urgency": "routine",
+    "insurance": "Medi-Cal"
+  }
+}

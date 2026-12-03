@@ -15,8 +15,8 @@ details{margin:.3rem 0} summary{cursor:pointer} .muted{color:#666}
 with high confidence; anything else goes to human review. Precision = auto-filled values that are right.
 Recall = real values that got auto-filled correctly.</p>
 
-<h2>Comparison</h2><table><tr><th></th><th>opus-baseline<br><span class=muted>claude-opus-5-5 · prompt=baseline</span></th><th>opus-careful<br><span class=muted>claude-opus-5-5 · prompt=careful</span></th><th>haiku-careful<br><span class=muted>claude-haiku-5-5 · prompt=careful</span></th></tr><tr><th>Precision (auto-filled & right)</th><td class='num'>89%</td><td class='num best'>100%</td><td class='num'>99%</td></tr><tr><th>Recall (real data auto-filled)</th><td class='num best'>86%</td><td class='num'>81%</td><td class='num'>80%</td></tr><tr><th>Raw accuracy (ignoring review)</th><td class='num'>86%</td><td class='num best'>99%</td><td class='num'>94%</td></tr><tr><th>Sent to human review</th><td class='num'>17%</td><td class='num'>18%</td><td class='num'>19%</td></tr><tr><th>Wrong values caught by review</th><td class='num'>7 / 20</td><td class='num'>1 / 1</td><td class='num'>6 / 8</td></tr><tr><th>Total cost (USD)</th><td class='num'>$0.4768</td><td class='num'>$0.5768</td><td class='num best'>$0.0168</td></tr><tr><th>Cost per fax (USD)</th><td class='num'>$0.01987</td><td class='num'>$0.02403</td><td class='num best'>$0.00070</td></tr><tr><th>Mean latency / fax</th><td class='num'>4.12s</td><td class='num'>4.12s</td><td class='num best'>3.32s</td></tr><tr><th>p90 latency / fax</th><td class='num'>4.68s</td><td class='num'>5.53s</td><td class='num best'>4.39s</td></tr><tr><th>API errors</th><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr></table>
-<h2>Per-field precision / recall</h2><table><tr><th rowspan=2>field</th><th colspan=3>opus-baseline</th><th colspan=3>opus-careful</th><th colspan=3>haiku-careful</th></tr><tr><th>P</th><th>R</th><th>review</th><th>P</th><th>R</th><th>review</th><th>P</th><th>R</th><th>review</th></tr><tr><th>patient_name</th><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td><td class=num>100%</td><td class=num>92%</td><td class=num>8%</td><td class=num>100%</td><td class=num>92%</td><td class=num>8%</td></tr><tr><th>dob</th><td class=num>43%</td><td class=num>46%</td><td class=num>42%</td><td class=num>100%</td><td class=num>67%</td><td class=num>29%</td><td class=num>100%</td><td class=num>57%</td><td class=num>38%</td></tr><tr><th>referring_provider</th><td class=num>100%</td><td class=num>96%</td><td class=num>8%</td><td class=num>100%</td><td class=num>91%</td><td class=num>8%</td><td class=num>100%</td><td class=num>87%</td><td class=num>12%</td></tr><tr><th>diagnosis</th><td class=num>100%</td><td class=num>96%</td><td class=num>8%</td><td class=num>100%</td><td class=num>78%</td><td class=num>21%</td><td class=num>100%</td><td class=num>74%</td><td class=num>25%</td></tr><tr><th>urgency</th><td class=num>74%</td><td class=num>82%</td><td class=num>21%</td><td class=num>100%</td><td class=num>86%</td><td class=num>12%</td><td class=num>100%</td><td class=num>86%</td><td class=num>12%</td></tr><tr><th>insurance</th><td class=num>100%</td><td class=num>77%</td><td class=num>25%</td><td class=num>100%</td><td class=num>68%</td><td class=num>29%</td><td class=num>94%</td><td class=num>81%</td><td class=num>17%</td></tr></table>
+<h2>Comparison</h2><table><tr><th></th><th>opus-baseline<br><span class=muted>claude-opus-5-5 · prompt=baseline · via claude-cli</span></th><th>opus-careful<br><span class=muted>claude-opus-5-5 · prompt=careful · via claude-cli</span></th><th>haiku-careful<br><span class=muted>claude-haiku-5-5 · prompt=careful · via claude-cli</span></th><th>opus-calibrated<br><span class=muted>claude-opus-5-5 · prompt=calibrated · via claude-cli</span></th><th>haiku-calibrated<br><span class=muted>claude-haiku-5-5 · prompt=calibrated · via claude-cli</span></th></tr><tr><th>Precision (auto-filled & right)</th><td class='num'>89%</td><td class='num best'>100%</td><td class='num'>99%</td><td class='num best'>100%</td><td class='num'>99%</td></tr><tr><th>Recall (real data auto-filled)</th><td class='num'>86%</td><td class='num'>81%</td><td class='num'>80%</td><td class='num best'>97%</td><td class='num'>96%</td></tr><tr><th>Raw accuracy (ignoring review)</th><td class='num'>86%</td><td class='num'>99%</td><td class='num'>94%</td><td class='num best'>100%</td><td class='num'>99%</td></tr><tr><th>Sent to human review</th><td class='num'>17%</td><td class='num'>18%</td><td class='num'>19%</td><td class='num'>3%</td><td class='num'>5%</td></tr><tr><th>Wrong values caught by review</th><td class='num'>7 / 20</td><td class='num'>1 / 1</td><td class='num'>6 / 8</td><td class='num'>0 / 0</td><td class='num'>0 / 1</td></tr><tr><th>Total cost (USD)</th><td class='num'>$0.4768</td><td class='num'>$0.5768</td><td class='num best'>$0.0168</td><td class='num'>$0.6514</td><td class='num'>$0.0197</td></tr><tr><th>Cost per fax (USD)</th><td class='num'>$0.01987</td><td class='num'>$0.02403</td><td class='num best'>$0.00070</td><td class='num'>$0.02714</td><td class='num'>$0.00082</td></tr><tr><th>Mean latency / fax</th><td class='num'>4.12s</td><td class='num'>4.12s</td><td class='num best'>3.32s</td><td class='num'>3.86s</td><td class='num'>3.33s</td></tr><tr><th>p90 latency / fax</th><td class='num'>4.68s</td><td class='num'>5.53s</td><td class='num'>4.39s</td><td class='num'>4.71s</td><td class='num best'>3.97s</td></tr><tr><th>API errors</th><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr></table>
+<h2>Per-field precision / recall</h2><table><tr><th rowspan=2>field</th><th colspan=3>opus-baseline</th><th colspan=3>opus-careful</th><th colspan=3>haiku-careful</th><th colspan=3>opus-calibrated</th><th colspan=3>haiku-calibrated</th></tr><tr><th>P</th><th>R</th><th>review</th><th>P</th><th>R</th><th>review</th><th>P</th><th>R</th><th>review</th><th>P</th><th>R</th><th>review</th><th>P</th><th>R</th><th>review</th></tr><tr><th>patient_name</th><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td><td class=num>100%</td><td class=num>92%</td><td class=num>8%</td><td class=num>100%</td><td class=num>92%</td><td class=num>8%</td><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td></tr><tr><th>dob</th><td class=num>43%</td><td class=num>46%</td><td class=num>42%</td><td class=num>100%</td><td class=num>67%</td><td class=num>29%</td><td class=num>100%</td><td class=num>57%</td><td class=num>38%</td><td class=num>100%</td><td class=num>100%</td><td class=num>4%</td><td class=num>100%</td><td class=num>100%</td><td class=num>4%</td></tr><tr><th>referring_provider</th><td class=num>100%</td><td class=num>96%</td><td class=num>8%</td><td class=num>100%</td><td class=num>91%</td><td class=num>8%</td><td class=num>100%</td><td class=num>87%</td><td class=num>12%</td><td class=num>100%</td><td class=num>96%</td><td class=num>4%</td><td class=num>100%</td><td class=num>96%</td><td class=num>4%</td></tr><tr><th>diagnosis</th><td class=num>100%</td><td class=num>96%</td><td class=num>8%</td><td class=num>100%</td><td class=num>78%</td><td class=num>21%</td><td class=num>100%</td><td class=num>74%</td><td class=num>25%</td><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td><td class=num>95%</td><td class=num>95%</td><td class=num>4%</td></tr><tr><th>urgency</th><td class=num>74%</td><td class=num>82%</td><td class=num>21%</td><td class=num>100%</td><td class=num>86%</td><td class=num>12%</td><td class=num>100%</td><td class=num>86%</td><td class=num>12%</td><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td><td class=num>100%</td><td class=num>100%</td><td class=num>0%</td></tr><tr><th>insurance</th><td class=num>100%</td><td class=num>77%</td><td class=num>25%</td><td class=num>100%</td><td class=num>68%</td><td class=num>29%</td><td class=num>94%</td><td class=num>81%</td><td class=num>17%</td><td class=num>100%</td><td class=num>86%</td><td class=num>12%</td><td class=num>100%</td><td class=num>82%</td><td class=num>17%</td></tr></table>
 <h2>Failures: opus-baseline</h2><ul><li>Wrong value auto-filled (slipped past review): <b>13</b></li><li>Correct, but sent to review (lost recall): <b>12</b></li><li>Wrong, but caught by review: <b>5</b></li><li>Value guessed for a missing field, caught by review: <b>2</b></li></ul><table><tr><th>fax</th><th>field</th><th>what went wrong</th><th>gold</th><th>model said</th><th>conf.</th><th>evidence / source</th></tr><tr><td>fax_01</td><td>dob</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>1958-07-14</td><td>07/14/1958</td><td>high</td><td><span class=muted>DOB: 07/14/1958</span><details><summary>fax</summary><pre>FAX COVER - Lakeside Internal Medicine        Date: 10/14/2026   Pages: 2
 To: Heart &amp; Rhythm Associates
 -------------------------------------------------------------
@@ -531,5 +531,82 @@ Insurance: Medicaid
 Referring: Paul Mercer, MD
 Dx: Diabetic retinopathy
 Comments: Please see ASAP - rapidly worsening vision in right eye over 3 days.
+</pre></details></td></tr></table><h2>Failures: opus-calibrated</h2><ul><li>Correct, but sent to review (lost recall): <b>4</b></li></ul><table><tr><th>fax</th><th>field</th><th>what went wrong</th><th>gold</th><th>model said</th><th>conf.</th><th>evidence / source</th></tr><tr><td>fax_07</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Cigna</td><td>Cigna</td><td>medium</td><td><span class=muted>Insurance ___Cigna Open Access___</span><details><summary>fax</summary><pre>REFERRAL REQUEST                         Breast Health Center
+Priority:  [ ] Routine   [X] Urgent   [ ] STAT
+Patient name ______Linda Park_______   DOB ___1966-01-22___
+Insurance ___Cigna Open Access___
+Referring MD ___Kevin Wu___
+Diagnosis/Reason ___Palpable breast mass, left, 2 cm___
+</pre></details></td></tr><tr><td>fax_10</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Medicare</td><td>Medicare</td><td>medium</td><td><span class=muted>Plan: Medicare / AARP supplement</span><details><summary>fax</summary><pre>ORTHO REFERRAL
+Name: Gerald Hughes            DOB: 12/02/1951
+Plan: Medicare / AARP supplement
+Ref provider: Nina Alvarez, MD
+Dx code: M17.11
+Notes: failed PT and injections. Routine scheduling OK.
+</pre></details></td></tr><tr><td>fax_15</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Humana</td><td>Humana</td><td>medium</td><td><span class=muted>Coverage: Medicare Advantage (Humana)</span><details><summary>fax</summary><pre>==================== FAX COVER SHEET ====================
+FROM: Okafor Internal Medicine        TO: Heart Failure Clinic
+PAGES: 3    RE: referral
+This fax contains protected health information.
+=========================================================
+[page 2]
+Patient: Harold Simmons   DOB 10/10/1940
+Coverage: Medicare Advantage (Humana)
+Referring physician: Beatrice Okafor, MD
+Dx: Congestive heart failure, EF 25%, 8 lb weight gain this week, dyspneic at rest.
+STAT - patient symptomatic, please call to arrange same-day visit.
+</pre></details></td></tr><tr><td>fax_20</td><td>referring_provider</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Lisa Chang</td><td>Lisa Chang</td><td>medium</td><td><span class=muted>Dr. Lisa Chang - sleep study referral</span><details><summary>fax</summary><pre>[transcribed from handwritten referral]
+Patient: Frank Moore
+DOB: 0?/14/1962  [illegible]
+Insurance: Aetna
+Dr. Lisa Chang - sleep study referral
+Dx: Obstructive sleep apnea suspected, STOP-BANG 6. routine
+</pre></details></td></tr></table><h2>Failures: haiku-calibrated</h2><ul><li>Correct, but sent to review (lost recall): <b>6</b></li><li>Wrong value auto-filled (slipped past review): <b>1</b></li></ul><table><tr><th>fax</th><th>field</th><th>what went wrong</th><th>gold</th><th>model said</th><th>conf.</th><th>evidence / source</th></tr><tr><td>fax_10</td><td>diagnosis</td><td><span class='tag FP'>FP</span> Wrong value auto-filled (slipped past review)</td><td>osteoarthritis right knee | M17.11</td><td>knee osteoarthritis</td><td>high</td><td><span class=muted>Dx code: M17.11</span><details><summary>fax</summary><pre>ORTHO REFERRAL
+Name: Gerald Hughes            DOB: 12/02/1951
+Plan: Medicare / AARP supplement
+Ref provider: Nina Alvarez, MD
+Dx code: M17.11
+Notes: failed PT and injections. Routine scheduling OK.
+</pre></details></td></tr><tr><td>fax_08</td><td>diagnosis</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>chest pain</td><td>exertional chest pain</td><td>medium</td><td><span class=muted>Reason: Exertional chest pain x 2 weeks, abnormal ECG (ST depression V4-V6).</span><details><summary>fax</summary><pre>REFERRAL REQUEST                         Cardiology
+Priority:  [X] Routine   [ ] Urgent   [ ] STAT
+   *** per Dr Green: changed to URGENT - see note ***
+Patient: David Kowalski    DOB: 5/30/55
+Insurance: Medicaid  #MC00451982
+Referring: Rachel Green, MD
+Reason: Exertional chest pain x 2 weeks, abnormal ECG (ST depression V4-V6).
+</pre></details></td></tr><tr><td>fax_04</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Humana</td><td>Humana Gold Plus</td><td>medium</td><td><span class=muted>Ins: Humana Gold Plus</span><details><summary>fax</summary><pre>URGENT URGENT URGENT
+To: Pulmonary Clinic   From: Dr. Hannah Moss, Valley Urgent Care
+Re: Robert Fields
+Hx: COPD on home O2, now COPD exacerbation, SpO2 86% RA.
+Please see TODAY - STAT. Patient being sent over by family.
+Ins: Humana Gold Plus
+</pre></details></td></tr><tr><td>fax_07</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Cigna</td><td>Cigna Open Access</td><td>medium</td><td><span class=muted>Insurance ___Cigna Open Access___</span><details><summary>fax</summary><pre>REFERRAL REQUEST                         Breast Health Center
+Priority:  [ ] Routine   [X] Urgent   [ ] STAT
+Patient name ______Linda Park_______   DOB ___1966-01-22___
+Insurance ___Cigna Open Access___
+Referring MD ___Kevin Wu___
+Diagnosis/Reason ___Palpable breast mass, left, 2 cm___
+</pre></details></td></tr><tr><td>fax_10</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Medicare</td><td>Medicare / AARP supplement</td><td>medium</td><td><span class=muted>Plan: Medicare / AARP supplement</span><details><summary>fax</summary><pre>ORTHO REFERRAL
+Name: Gerald Hughes            DOB: 12/02/1951
+Plan: Medicare / AARP supplement
+Ref provider: Nina Alvarez, MD
+Dx code: M17.11
+Notes: failed PT and injections. Routine scheduling OK.
+</pre></details></td></tr><tr><td>fax_15</td><td>insurance</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Humana</td><td>Humana Medicare Advantage</td><td>medium</td><td><span class=muted>Coverage: Medicare Advantage (Humana)</span><details><summary>fax</summary><pre>==================== FAX COVER SHEET ====================
+FROM: Okafor Internal Medicine        TO: Heart Failure Clinic
+PAGES: 3    RE: referral
+This fax contains protected health information.
+=========================================================
+[page 2]
+Patient: Harold Simmons   DOB 10/10/1940
+Coverage: Medicare Advantage (Humana)
+Referring physician: Beatrice Okafor, MD
+Dx: Congestive heart failure, EF 25%, 8 lb weight gain this week, dyspneic at rest.
+STAT - patient symptomatic, please call to arrange same-day visit.
+</pre></details></td></tr><tr><td>fax_20</td><td>referring_provider</td><td><span class='tag FN'>FN</span> Correct, but sent to review (lost recall)</td><td>Lisa Chang</td><td>Lisa Chang</td><td>medium</td><td><span class=muted>Dr. Lisa Chang - sleep study referral</span><details><summary>fax</summary><pre>[transcribed from handwritten referral]
+Patient: Frank Moore
+DOB: 0?/14/1962  [illegible]
+Insurance: Aetna
+Dr. Lisa Chang - sleep study referral
+Dx: Obstructive sleep apnea suspected, STOP-BANG 6. routine
 </pre></details></td></tr></table>
 </body></html>

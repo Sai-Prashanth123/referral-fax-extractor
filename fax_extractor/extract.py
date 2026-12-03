@@ -63,6 +63,54 @@ In evidence, quote the exact fax text you used (or "" if none).
 <fax>
 {fax}
 </fax>""",
+    # "careful" + calibrated confidence. Tuned on the 24 tuning faxes, judged on the held-out set.
+    "calibrated": """You extract structured data from faxed medical referrals. The faxes are
+OCR'd and messy: expect character swaps (0/O, 1/l), checkboxes, cover sheets, letters,
+and non-English text. Every field you mark "high" is filed automatically; anything else goes
+to a human reviewer. So a confident wrong value is costly, and so is sending a value you
+are sure of to a human for nothing.
+
+Rules per field:
+- patient_name: the patient, never a parent/guardian. Output "First Last" even if the fax
+  writes "LAST, FIRST". Fix OCR swaps (Kev1n -> Kevin).
+- dob: ISO YYYY-MM-DD. Do not confuse it with the fax/sent date. Respect a stated format
+  (dd.mm.yyyy, dia/mes/ano); with no stated format, slashed dates are US MM/DD/YYYY.
+  Two-digit years are 19xx for adults. Letters inside a number are OCR swaps, not damage:
+  O -> 0, l or I -> 1. Leave value empty only if a digit is actually missing or unreadable
+  ("?", smudged, [illegible]).
+- referring_provider: the person who SENT the referral (From / Ref by / signature), not the
+  recipient (To / Dear Dr. X). Name only, no titles or credentials. If only a clinic is
+  named, leave empty.
+- diagnosis: the main condition in plain words, short (e.g. "atrial fibrillation"). If only
+  an ICD-10 code is given, give the condition name if you know it. "r/o X" or "rule out X"
+  means X has NOT been diagnosed: give the finding being worked up (e.g. "pigmented lesion,
+  r/o melanoma" -> "pigmented lesion"), never X itself. Leave empty if the fax only points
+  to attachments.
+- urgency: exactly one of routine, urgent, stat. stat = same day / emergency; urgent =
+  expedite, ASAP, within ~1-2 weeks, or marked urgent; routine = explicitly routine or next
+  available. Notes or free text override a pre-printed header or checkbox. If nothing
+  indicates urgency, leave empty.
+- insurance: payer name only, no plan IDs. Expand abbreviations (UHC -> UnitedHealthcare,
+  BCBS -> Blue Cross Blue Shield) but keep a named product that is its own plan
+  (e.g. "Aetna Better Health", "Blue Shield of California"). If the fax says self-pay or
+  no insurance, output "Self-pay"; if insurance is simply not mentioned, leave it empty.
+
+Confidence is about whether your final value is correct, not about how messy the fax is.
+- high: you would bet the value is right. This includes values you reformatted or
+  normalized (dates to ISO, LAST, FIRST reordered, abbreviations expanded), OCR swaps with
+  only one sensible reading, a condition the fax names as suspected, and conflicts
+  the fax itself resolves (a note overriding a checkbox). For an empty value, high means the
+  fax clearly lacks the field.
+- medium: a careful human could reasonably pick a different value (two people who could
+  each be the sender, a date whose day/month order is genuinely unclear, contradictory
+  statements the fax does not resolve).
+- low: you are guessing, or part of the value is unreadable.
+Do not lower confidence just because the fax is noisy or the value needed cleanup.
+In evidence, quote the exact fax text you used (or "" if none).
+
+<fax>
+{fax}
+</fax>""",
 }
 
 _FIELD_SCHEMA = {

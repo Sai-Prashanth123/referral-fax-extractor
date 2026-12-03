@@ -1,0 +1,2895 @@
+{
+  "name": "haiku-calibrated",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "prompt": "calibrated",
+    "effort": "low",
+    "review_threshold": "high",
+    "mock_error_rate": 0.14,
+    "backend": "claude-cli"
+  },
+  "mock": false,
+  "metrics": {
+    "patient_name": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "raw_accuracy": 1.0,
+      "review_rate": 0.0,
+      "review_caught": 0,
+      "wrong_total": 0,
+      "review_wasted": 0
+    },
+    "dob": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "raw_accuracy": 1.0,
+      "review_rate": 0.041666666666666664,
+      "review_caught": 0,
+      "wrong_total": 0,
+      "review_wasted": 1
+    },
+    "referring_provider": {
+      "tp": 22,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9565217391304348,
+      "raw_accuracy": 1.0,
+      "review_rate": 0.041666666666666664,
+      "review_caught": 0,
+      "wrong_total": 0,
+      "review_wasted": 1
+    },
+    "diagnosis": {
+      "tp": 21,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.9545454545454546,
+      "recall": 0.9545454545454546,
+      "raw_accuracy": 0.9583333333333334,
+      "review_rate": 0.041666666666666664,
+      "review_caught": 0,
+      "wrong_total": 1,
+      "review_wasted": 1
+    },
+    "urgency": {
+      "tp": 22,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "raw_accuracy": 1.0,
+      "review_rate": 0.0,
+      "review_caught": 0,
+      "wrong_total": 0,
+      "review_wasted": 0
+    },
+    "insurance": {
+      "tp": 18,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.8181818181818182,
+      "raw_accuracy": 1.0,
+      "review_rate": 0.16666666666666666,
+      "review_caught": 0,
+      "wrong_total": 0,
+      "review_wasted": 4
+    },
+    "ALL": {
+      "tp": 128,
+      "fp": 1,
+      "fn": 6,
+      "precision": 0.9922480620155039,
+      "recall": 0.9552238805970149,
+      "raw_accuracy": 0.9930555555555556,
+      "review_rate": 0.04861111111111111,
+      "review_caught": 0,
+      "wrong_total": 1,
+      "review_wasted": 7
+    }
+  },
+  "cost_usd": 0.0197236,
+  "input_tokens": 84039,
+  "output_tokens": 17378,
+  "latency_mean_s": 3.3327916666666666,
+  "latency_p90_s": 3.969,
+  "errors": [],
+  "outcomes": [
+    {
+      "fax_id": "fax_01",
+      "field": "patient_name",
+      "gold": "Maria Gonzalez",
+      "pred": "Maria Gonzalez",
+      "confidence": "high",
+      "evidence": "Patient Name: Maria Gonzalez",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_01",
+      "field": "dob",
+      "gold": "1958-07-14",
+      "pred": "1958-07-14",
+      "confidence": "high",
+      "evidence": "DOB: 07/14/1958",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_01",
+      "field": "referring_provider",
+      "gold": "Alan Brooks",
+      "pred": "Alan Brooks",
+      "confidence": "high",
+      "evidence": "Referring Provider: Dr. Alan Brooks, MD   NPI 1234567890",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_01",
+      "field": "diagnosis",
+      "gold": "atrial fibrillation",
+      "pred": "atrial fibrillation",
+      "confidence": "high",
+      "evidence": "Reason for referral: Atrial fibrillation, new onset, rate controlled on metoprolol.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_01",
+      "field": "urgency",
+      "gold": "routine",
+      "pred": "routine",
+      "confidence": "high",
+      "evidence": "Priority: Routine",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_01",
+      "field": "insurance",
+      "gold": "Medicare",
+      "pred": "Medicare",
+      "confidence": "high",
+      "evidence": "Insurance: Medicare  ID# 1EG4-TE5-MK72",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_02",
+      "field": "patient_name",
+      "gold": "James O'Neill",
+      "pred": "James O'Neill",
+      "confidence": "high",
+      "evidence": "Pt: James O'Neill",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_02",
+      "field": "dob",
+      "gold": "1972-11-03",
+      "pred": "1972-11-03",
+      "confidence": "high",
+      "evidence": "D.O.B. 11/O3/1972",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_02",
+      "field": "referring_provider",
+      "gold": "Priya Raman",
+      "pred": "Priya Raman",
+      "confidence": "high",
+      "evidence": "Ref by: Priya Raman MD",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_02",
+      "field": "diagnosis",
+      "gold": "type 2 diabetes",
+      "pred": "type 2 diabetes mellitus with peripheral neuropathy",
+      "confidence": "high",
+      "evidence": "Dx: Type 2 diabetes mellitus w/ peripheral neuropathy, A1c 10.2",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_02",
+      "field": "urgency",
+      "gold": "urgent",
+      "pred": "urgent",
+      "confidence": "high",
+      "evidence": "Pls see w/in 1 wk - poorly controlled despite 3 agents.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_02",
+      "field": "insurance",
+      "gold": [
+        "Blue Cross Blue Shield",
+        "BCBS"
+      ],
+      "pred": "Blue Cross Blue Shield",
+      "confidence": "high",
+      "evidence": "lns: Blue Cross B1ue Shield   mbr XQJ88123",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_03",
+      "field": "patient_name",
+      "gold": "Wei Chen",
+      "pred": "Wei Chen",
+      "confidence": "high",
+      "evidence": "PATIENT: CHEN, WEI",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_03",
+      "field": "dob",
+      "gold": "1985-03-04",
+      "pred": "1985-03-04",
+      "confidence": "high",
+      "evidence": "BIRTHDATE: 04-Mar-1985        SEX: F",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_03",
+      "field": "referring_provider",
+      "gold": "Laura Kim",
+      "pred": "Laura Kim",
+      "confidence": "high",
+      "evidence": "REFERRING: Laura Kim, NP (Westgate Family Health)",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_03",
+      "field": "diagnosis",
+      "gold": "migraine without aura",
+      "pred": "migraine without aura",
+      "confidence": "high",
+      "evidence": "REASON: Migraine without aura, 8-10 headache days/month, failed triptans.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_03",
+      "field": "urgency",
+      "gold": "routine",
+      "pred": "routine",
+      "confidence": "high",
+      "evidence": "Schedule: next available / routine",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_03",
+      "field": "insurance",
+      "gold": "Aetna",
+      "pred": "Aetna",
+      "confidence": "high",
+      "evidence": "CARRIER: Aetna Choice POS II",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_04",
+      "field": "patient_name",
+      "gold": "Robert Fields",
+      "pred": "Robert Fields",
+      "confidence": "high",
+      "evidence": "Re: Robert Fields",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_04",
+      "field": "dob",
+      "gold": null,
+      "pred": null,
+      "confidence": "high",
+      "evidence": "",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TN"
+    },
+    {
+      "fax_id": "fax_04",
+      "field": "referring_provider",
+      "gold": "Hannah Moss",
+      "pred": "Hannah Moss",
+      "confidence": "high",
+      "evidence": "From: Dr. Hannah Moss, Valley Urgent Care",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_04",
+      "field": "diagnosis",
+      "gold": "COPD exacerbation",
+      "pred": "COPD exacerbation",
+      "confidence": "high",
+      "evidence": "Hx: COPD on home O2, now COPD exacerbation, SpO2 86% RA.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_04",
+      "field": "urgency",
+      "gold": "stat",
+      "pred": "stat",
+      "confidence": "high",
+      "evidence": "URGENT URGENT URGENT ... Please see TODAY - STAT.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_04",
+      "field": "insurance",
+      "gold": "Humana",
+      "pred": "Humana Gold Plus",
+      "confidence": "medium",
+      "evidence": "Ins: Humana Gold Plus",
+      "needs_review": true,
+      "correct": true,
+      "outcome": "FN"
+    },
+    {
+      "fax_id": "fax_05",
+      "field": "patient_name",
+      "gold": "Aisha Rahman",
+      "pred": "Aisha Rahman",
+      "confidence": "high",
+      "evidence": "Patient: Aisha Rahman",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_05",
+      "field": "dob",
+      "gold": "1990-02-10",
+      "pred": "1990-02-10",
+      "confidence": "high",
+      "evidence": "Date of birth: 02/10/1990",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_05",
+      "field": "referring_provider",
+      "gold": "Michael Ortiz",
+      "pred": "Michael Ortiz",
+      "confidence": "high",
+      "evidence": "Referring clinician: Michael Ortiz, DO",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_05",
+      "field": "diagnosis",
+      "gold": "iron deficiency anemia",
+      "pred": "iron deficiency anemia",
+      "confidence": "high",
+      "evidence": "Indication: Iron deficiency anemia, Hgb 8.9, not tolerating oral iron.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_05",
+      "field": "urgency",
+      "gold": "routine",
+      "pred": "routine",
+      "confidence": "high",
+      "evidence": "Routine referral for IV iron eval.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_05",
+      "field": "insurance",
+      "gold": [
+        "UnitedHealthcare",
+        "UHC"
+      ],
+      "pred": "UnitedHealthcare",
+      "confidence": "high",
+      "evidence": "Coverage: UnitedHealthcare Choice Plus",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_06",
+      "field": "patient_name",
+      "gold": "Thomas Becker",
+      "pred": "Thomas Becker",
+      "confidence": "high",
+      "evidence": "I am writing to refer Mr. Thomas Becker (born March 9, 1949)",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_06",
+      "field": "dob",
+      "gold": "1949-03-09",
+      "pred": "1949-03-09",
+      "confidence": "high",
+      "evidence": "born March 9, 1949",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_06",
+      "field": "referring_provider",
+      "gold": "Susan Patel",
+      "pred": "Susan Patel",
+      "confidence": "high",
+      "evidence": "Sincerely,\nSusan Patel, MD\nOakridge Geriatrics",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_06",
+      "field": "diagnosis",
+      "gold": "Parkinson's disease",
+      "pred": "Parkinson's disease",
+      "confidence": "high",
+      "evidence": "I suspect Parkinson's disease.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_06",
+      "field": "urgency",
+      "gold": null,
+      "pred": null,
+      "confidence": "high",
+      "evidence": "",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TN"
+    },
+    {
+      "fax_id": "fax_06",
+      "field": "insurance",
+      "gold": "Medicare",
+      "pred": "Medicare",
+      "confidence": "high",
+      "evidence": "He is covered by Medicare Part B.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_07",
+      "field": "patient_name",
+      "gold": "Linda Park",
+      "pred": "Linda Park",
+      "confidence": "high",
+      "evidence": "Patient name ______Linda Park_______",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_07",
+      "field": "dob",
+      "gold": "1966-01-22",
+      "pred": "1966-01-22",
+      "confidence": "high",
+      "evidence": "DOB ___1966-01-22___",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_07",
+      "field": "referring_provider",
+      "gold": "Kevin Wu",
+      "pred": "Kevin Wu",
+      "confidence": "high",
+      "evidence": "Referring MD ___Kevin Wu___",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_07",
+      "field": "diagnosis",
+      "gold": "breast mass",
+      "pred": "palpable breast mass",
+      "confidence": "high",
+      "evidence": "Diagnosis/Reason ___Palpable breast mass, left, 2 cm___",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_07",
+      "field": "urgency",
+      "gold": "urgent",
+      "pred": "urgent",
+      "confidence": "high",
+      "evidence": "Priority:  [ ] Routine   [X] Urgent   [ ] STAT",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_07",
+      "field": "insurance",
+      "gold": "Cigna",
+      "pred": "Cigna Open Access",
+      "confidence": "medium",
+      "evidence": "Insurance ___Cigna Open Access___",
+      "needs_review": true,
+      "correct": true,
+      "outcome": "FN"
+    },
+    {
+      "fax_id": "fax_08",
+      "field": "patient_name",
+      "gold": "David Kowalski",
+      "pred": "David Kowalski",
+      "confidence": "high",
+      "evidence": "Patient: David Kowalski    DOB: 5/30/55",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_08",
+      "field": "dob",
+      "gold": "1955-05-30",
+      "pred": "1955-05-30",
+      "confidence": "high",
+      "evidence": "DOB: 5/30/55",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_08",
+      "field": "referring_provider",
+      "gold": "Rachel Green",
+      "pred": "Rachel Green",
+      "confidence": "high",
+      "evidence": "Referring: Rachel Green, MD",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_08",
+      "field": "diagnosis",
+      "gold": "chest pain",
+      "pred": "exertional chest pain",
+      "confidence": "medium",
+      "evidence": "Reason: Exertional chest pain x 2 weeks, abnormal ECG (ST depression V4-V6).",
+      "needs_review": true,
+      "correct": true,
+      "outcome": "FN"
+    },
+    {
+      "fax_id": "fax_08",
+      "field": "urgency",
+      "gold": "urgent",
+      "pred": "urgent",
+      "confidence": "high",
+      "evidence": "Priority:  [X] Routine   [ ] Urgent   [ ] STAT\n   *** per Dr Green: changed to URGENT - see note ***",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_08",
+      "field": "insurance",
+      "gold": "Medicaid",
+      "pred": "Medicaid",
+      "confidence": "high",
+      "evidence": "Insurance: Medicaid  #MC00451982",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_09",
+      "field": "patient_name",
+      "gold": "Sofia Martinez",
+      "pred": "Sofia Martinez",
+      "confidence": "high",
+      "evidence": "Student: Sofia Martinez   DOB 08/17/2001",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_09",
+      "field": "dob",
+      "gold": "2001-08-17",
+      "pred": "2001-08-17",
+      "confidence": "high",
+      "evidence": "DOB 08/17/2001",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_09",
+      "field": "referring_provider",
+      "gold": "Omar Haddad",
+      "pred": "Omar Haddad",
+      "confidence": "high",
+      "evidence": "Referred by: Dr. Omar Haddad",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_09",
+      "field": "diagnosis",
+      "gold": "anxiety disorder",
+      "pred": "generalized anxiety disorder",
+      "confidence": "high",
+      "evidence": "Dx: Generalized anxiety disorder, requesting therapy + med eval. Routine.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_09",
+      "field": "urgency",
+      "gold": "routine",
+      "pred": "routine",
+      "confidence": "high",
+      "evidence": "Dx: Generalized anxiety disorder, requesting therapy + med eval. Routine.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_09",
+      "field": "insurance",
+      "gold": [
+        "Self-pay",
+        "self pay",
+        "none"
+      ],
+      "pred": "Self-pay",
+      "confidence": "high",
+      "evidence": "Payment: SELF-PAY (no insurance on file)",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_10",
+      "field": "patient_name",
+      "gold": "Gerald Hughes",
+      "pred": "Gerald Hughes",
+      "confidence": "high",
+      "evidence": "Name: Gerald Hughes            DOB: 12/02/1951",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_10",
+      "field": "dob",
+      "gold": "1951-12-02",
+      "pred": "1951-12-02",
+      "confidence": "high",
+      "evidence": "DOB: 12/02/1951",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_10",
+      "field": "referring_provider",
+      "gold": "Nina Alvarez",
+      "pred": "Nina Alvarez",
+      "confidence": "high",
+      "evidence": "Ref provider: Nina Alvarez, MD",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_10",
+      "field": "diagnosis",
+      "gold": [
+        "osteoarthritis right knee",
+        "M17.11"
+      ],
+      "pred": "knee osteoarthritis",
+      "confidence": "high",
+      "evidence": "Dx code: M17.11",
+      "needs_review": false,
+      "correct": false,
+      "outcome": "FP"
+    },
+    {
+      "fax_id": "fax_10",
+      "field": "urgency",
+      "gold": "routine",
+      "pred": "routine",
+      "confidence": "high",
+      "evidence": "Notes: failed PT and injections. Routine scheduling OK.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_10",
+      "field": "insurance",
+      "gold": "Medicare",
+      "pred": "Medicare / AARP supplement",
+      "confidence": "medium",
+      "evidence": "Plan: Medicare / AARP supplement",
+      "needs_review": true,
+      "correct": true,
+      "outcome": "FN"
+    },
+    {
+      "fax_id": "fax_11",
+      "field": "patient_name",
+      "gold": "Kevin Tran",
+      "pred": "Kevin Tran",
+      "confidence": "high",
+      "evidence": "Pt Nme: Kev1n Tran",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_11",
+      "field": "dob",
+      "gold": "1980-07-21",
+      "pred": "1980-07-21",
+      "confidence": "high",
+      "evidence": "D0B: O7/2l/l98O",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_11",
+      "field": "referring_provider",
+      "gold": "Joseph Lee",
+      "pred": "Joseph Lee",
+      "confidence": "high",
+      "evidence": "Referring: Dr. J0seph Lee",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_11",
+      "field": "diagnosis",
+      "gold": "lumbar radiculopathy",
+      "pred": "lumbar radiculopathy L5",
+      "confidence": "high",
+      "evidence": "Dx: Lumbar radicu1opathy L5, foot drop deve1oping",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_11",
+      "field": "urgency",
+      "gold": "urgent",
+      "pred": "urgent",
+      "confidence": "high",
+      "evidence": "Priority: URGNT",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_11",
+      "field": "insurance",
+      "gold": "Kaiser Permanente",
+      "pred": "Kaiser Permanente",
+      "confidence": "high",
+      "evidence": "Ins: Ka1ser Permanente",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_12",
+      "field": "patient_name",
+      "gold": "Emily Watson",
+      "pred": "Emily Watson",
+      "confidence": "high",
+      "evidence": "Patient: Emily Watson, DOB 06/11/1994",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_12",
+      "field": "dob",
+      "gold": "1994-06-11",
+      "pred": "1994-06-11",
+      "confidence": "high",
+      "evidence": "DOB 06/11/1994",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_12",
+      "field": "referring_provider",
+      "gold": "Carlos Diaz",
+      "pred": "Carlos Diaz",
+      "confidence": "high",
+      "evidence": "From: Diaz Family Practice ... Referring: Carlos Diaz, MD",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_12",
+      "field": "diagnosis",
+      "gold": "hypothyroidism",
+      "pred": "hypothyroidism",
+      "confidence": "high",
+      "evidence": "Reason: Hypothyroidism, TSH 14 on levothyroxine 100 mcg; dose titration and nodule f/u.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_12",
+      "field": "urgency",
+      "gold": "routine",
+      "pred": "routine",
+      "confidence": "high",
+      "evidence": "Routine.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_12",
+      "field": "insurance",
+      "gold": null,
+      "pred": null,
+      "confidence": "high",
+      "evidence": "",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TN"
+    },
+    {
+      "fax_id": "fax_13",
+      "field": "patient_name",
+      "gold": "Noah Patel",
+      "pred": "Noah Patel",
+      "confidence": "high",
+      "evidence": "Child: Noah Patel",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_13",
+      "field": "dob",
+      "gold": "2018-09-05",
+      "pred": "2018-09-05",
+      "confidence": "high",
+      "evidence": "DOB: 09/05/2018",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_13",
+      "field": "referring_provider",
+      "gold": "Megan Foster",
+      "pred": "Megan Foster",
+      "confidence": "high",
+      "evidence": "Referring pediatrician: Megan Foster, MD",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_13",
+      "field": "diagnosis",
+      "gold": "recurrent otitis media",
+      "pred": "recurrent acute otitis media",
+      "confidence": "high",
+      "evidence": "Dx: Recurrent acute otitis media, 6 episodes in 12 months. Eval for tubes. Routine.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_13",
+      "field": "urgency",
+      "gold": "routine",
+      "pred": "routine",
+      "confidence": "high",
+      "evidence": "Eval for tubes. Routine.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_13",
+      "field": "insurance",
+      "gold": "Aetna Better Health",
+      "pred": "Aetna Better Health",
+      "confidence": "high",
+      "evidence": "Insurance: Aetna Better Health",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_14",
+      "field": "patient_name",
+      "gold": "Grace Liu",
+      "pred": "Grace Liu",
+      "confidence": "high",
+      "evidence": "Pt: Grace Liu",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_14",
+      "field": "dob",
+      "gold": "1979-02-28",
+      "pred": "1979-02-28",
+      "confidence": "high",
+      "evidence": "dob 2/28/79",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_14",
+      "field": "referring_provider",
+      "gold": "Jordan Ellis",
+      "pred": "Jordan Ellis",
+      "confidence": "high",
+      "evidence": "From: Jordan Ellis, PA-C",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_14",
+      "field": "diagnosis",
+      "gold": "pigmented lesion",
+      "pred": "pigmented lesion",
+      "confidence": "high",
+      "evidence": "Changing pigmented lesion on left upper back, irregular borders, r/o melanoma.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_14",
+      "field": "urgency",
+      "gold": "urgent",
+      "pred": "urgent",
+      "confidence": "high",
+      "evidence": "DERMATOLOGY - PLEASE EXPEDITE",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_14",
+      "field": "insurance",
+      "gold": "Anthem",
+      "pred": "Anthem Blue Cross",
+      "confidence": "high",
+      "evidence": "Ins: Anthem Blue Cross PPO",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_15",
+      "field": "patient_name",
+      "gold": "Harold Simmons",
+      "pred": "Harold Simmons",
+      "confidence": "high",
+      "evidence": "Patient: Harold Simmons   DOB 10/10/1940",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_15",
+      "field": "dob",
+      "gold": "1940-10-10",
+      "pred": "1940-10-10",
+      "confidence": "high",
+      "evidence": "Patient: Harold Simmons   DOB 10/10/1940",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_15",
+      "field": "referring_provider",
+      "gold": "Beatrice Okafor",
+      "pred": "Beatrice Okafor",
+      "confidence": "high",
+      "evidence": "Referring physician: Beatrice Okafor, MD",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_15",
+      "field": "diagnosis",
+      "gold": [
+        "congestive heart failure",
+        "heart failure",
+        "CHF"
+      ],
+      "pred": "congestive heart failure",
+      "confidence": "high",
+      "evidence": "Dx: Congestive heart failure, EF 25%, 8 lb weight gain this week, dyspneic at rest.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_15",
+      "field": "urgency",
+      "gold": "stat",
+      "pred": "stat",
+      "confidence": "high",
+      "evidence": "STAT - patient symptomatic, please call to arrange same-day visit.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_15",
+      "field": "insurance",
+      "gold": "Humana",
+      "pred": "Humana Medicare Advantage",
+      "confidence": "medium",
+      "evidence": "Coverage: Medicare Advantage (Humana)",
+      "needs_review": true,
+      "correct": true,
+      "outcome": "FN"
+    },
+    {
+      "fax_id": "fax_16",
+      "field": "patient_name",
+      "gold": "Olivia Bennett",
+      "pred": "Olivia Bennett",
+      "confidence": "high",
+      "evidence": "Patient: Olivia Bennett",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_16",
+      "field": "dob",
+      "gold": "1988-04-19",
+      "pred": "1988-04-19",
+      "confidence": "high",
+      "evidence": "DOB 04/19/1988",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_16",
+      "field": "referring_provider",
+      "gold": null,
+      "pred": null,
+      "confidence": "high",
+      "evidence": "Riverside Family Clinic - Referral to Maternal Fetal Medicine",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TN"
+    },
+    {
+      "fax_id": "fax_16",
+      "field": "diagnosis",
+      "gold": "gestational diabetes",
+      "pred": "gestational diabetes",
+      "confidence": "high",
+      "evidence": "Reason: Gestational diabetes, fasting BG > 120 on diet; needs MFM co-management soon (within 1 week).",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_16",
+      "field": "urgency",
+      "gold": "urgent",
+      "pred": "urgent",
+      "confidence": "high",
+      "evidence": "needs MFM co-management soon (within 1 week)",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_16",
+      "field": "insurance",
+      "gold": "Blue Shield of California",
+      "pred": "Blue Shield of California",
+      "confidence": "high",
+      "evidence": "Insurance: Blue Shield of California",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_17",
+      "field": "patient_name",
+      "gold": "John Smith",
+      "pred": "John Smith",
+      "confidence": "high",
+      "evidence": "re: SMITH JOHN A  dob 6/7/45",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_17",
+      "field": "dob",
+      "gold": "1945-06-07",
+      "pred": "1945-06-07",
+      "confidence": "high",
+      "evidence": "dob 6/7/45",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_17",
+      "field": "referring_provider",
+      "gold": "L. Nguyen",
+      "pred": "L. Nguyen",
+      "confidence": "high",
+      "evidence": "from Dr L. Nguyen",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_17",
+      "field": "diagnosis",
+      "gold": "atrial fibrillation",
+      "pred": "atrial fibrillation",
+      "confidence": "high",
+      "evidence": "afib w RVR hr 150s",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_17",
+      "field": "urgency",
+      "gold": "stat",
+      "pred": "stat",
+      "confidence": "high",
+      "evidence": "-> STAT cardiology",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_17",
+      "field": "insurance",
+      "gold": "Tricare",
+      "pred": "TRICARE For Life",
+      "confidence": "high",
+      "evidence": "ins: tricare for life",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_18",
+      "field": "patient_name",
+      "gold": "Lukas Schneider",
+      "pred": "Lukas Schneider",
+      "confidence": "high",
+      "evidence": "Name: Lukas Schneider",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_18",
+      "field": "dob",
+      "gold": "1983-11-23",
+      "pred": "1983-11-23",
+      "confidence": "high",
+      "evidence": "DOB: 23.11.1983",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_18",
+      "field": "referring_provider",
+      "gold": "Anna Weber",
+      "pred": "Anna Weber",
+      "confidence": "high",
+      "evidence": "Referring doctor: Dr. med. Anna Weber",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_18",
+      "field": "diagnosis",
+      "gold": "Crohn's disease",
+      "pred": "Crohn's disease, ileocolonic",
+      "confidence": "high",
+      "evidence": "Diagnosis: Crohn's disease, ileocolonic, on adalimumab.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_18",
+      "field": "urgency",
+      "gold": "routine",
+      "pred": "routine",
+      "confidence": "high",
+      "evidence": "Routine transfer of care.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_18",
+      "field": "insurance",
+      "gold": "Cigna",
+      "pred": "Cigna Global",
+      "confidence": "high",
+      "evidence": "Insurance: Cigna Global",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_19",
+      "field": "patient_name",
+      "gold": "Mary-Kate Sullivan-Reyes",
+      "pred": "Mary-Kate Sullivan-Reyes",
+      "confidence": "high",
+      "evidence": "Pt: Mary-Kate Sullivan-Reyes",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_19",
+      "field": "dob",
+      "gold": "1970-03-15",
+      "pred": "1970-03-15",
+      "confidence": "high",
+      "evidence": "DOB 03/15/1970",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_19",
+      "field": "referring_provider",
+      "gold": "Ethan Brooks",
+      "pred": "Ethan Brooks",
+      "confidence": "high",
+      "evidence": "Ref: Ethan Brooks MD",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_19",
+      "field": "diagnosis",
+      "gold": "rheumatoid arthritis",
+      "pred": "seropositive rheumatoid arthritis",
+      "confidence": "high",
+      "evidence": "Dx: Seropositive rheumatoid arthritis, symmetric polyarthritis. Routine.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_19",
+      "field": "urgency",
+      "gold": "routine",
+      "pred": "routine",
+      "confidence": "high",
+      "evidence": "Dx: Seropositive rheumatoid arthritis, symmetric polyarthritis. Routine.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_19",
+      "field": "insurance",
+      "gold": [
+        "BCBS",
+        "Blue Cross Blue Shield"
+      ],
+      "pred": "Blue Cross Blue Shield",
+      "confidence": "high",
+      "evidence": "Ins: BCBS",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_20",
+      "field": "patient_name",
+      "gold": "Frank Moore",
+      "pred": "Frank Moore",
+      "confidence": "high",
+      "evidence": "Patient: Frank Moore",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_20",
+      "field": "dob",
+      "gold": null,
+      "pred": null,
+      "confidence": "low",
+      "evidence": "DOB: 0?/14/1962  [illegible]",
+      "needs_review": true,
+      "correct": true,
+      "outcome": "TN"
+    },
+    {
+      "fax_id": "fax_20",
+      "field": "referring_provider",
+      "gold": "Lisa Chang",
+      "pred": "Lisa Chang",
+      "confidence": "medium",
+      "evidence": "Dr. Lisa Chang - sleep study referral",
+      "needs_review": true,
+      "correct": true,
+      "outcome": "FN"
+    },
+    {
+      "fax_id": "fax_20",
+      "field": "diagnosis",
+      "gold": "obstructive sleep apnea",
+      "pred": "obstructive sleep apnea",
+      "confidence": "high",
+      "evidence": "Dx: Obstructive sleep apnea suspected, STOP-BANG 6. routine",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_20",
+      "field": "urgency",
+      "gold": "routine",
+      "pred": "routine",
+      "confidence": "high",
+      "evidence": "STOP-BANG 6. routine",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_20",
+      "field": "insurance",
+      "gold": "Aetna",
+      "pred": "Aetna",
+      "confidence": "high",
+      "evidence": "Insurance: Aetna",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_21",
+      "field": "patient_name",
+      "gold": "Ana Souza",
+      "pred": "Ana Souza",
+      "confidence": "high",
+      "evidence": "Patient: Ana Souza",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_21",
+      "field": "dob",
+      "gold": "1963-07-07",
+      "pred": "1963-07-07",
+      "confidence": "high",
+      "evidence": "DOB: 07/07/1963",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_21",
+      "field": "referring_provider",
+      "gold": "Paul Mercer",
+      "pred": "Paul Mercer",
+      "confidence": "high",
+      "evidence": "Referring: Paul Mercer, MD",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_21",
+      "field": "diagnosis",
+      "gold": "diabetic retinopathy",
+      "pred": "diabetic retinopathy",
+      "confidence": "high",
+      "evidence": "Dx: Diabetic retinopathy",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_21",
+      "field": "urgency",
+      "gold": "urgent",
+      "pred": "urgent",
+      "confidence": "high",
+      "evidence": "ROUTINE OPHTHALMOLOGY REFERRAL FORM ... Comments: Please see ASAP - rapidly worsening vision in right eye over 3 days.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_21",
+      "field": "insurance",
+      "gold": "Medicaid",
+      "pred": "Medicaid",
+      "confidence": "high",
+      "evidence": "Insurance: Medicaid",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_22",
+      "field": "patient_name",
+      "gold": "Marcus Johnson",
+      "pred": "Marcus Johnson",
+      "confidence": "high",
+      "evidence": "Patient: Marcus Johnson",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_22",
+      "field": "dob",
+      "gold": "1977-12-25",
+      "pred": "1977-12-25",
+      "confidence": "high",
+      "evidence": "DOB: 12/25/1977",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_22",
+      "field": "referring_provider",
+      "gold": "Jennifer Ross",
+      "pred": "Jennifer Ross",
+      "confidence": "high",
+      "evidence": "FROM: Dr. Jennifer Ross, Internal Medicine",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_22",
+      "field": "diagnosis",
+      "gold": "hypertension",
+      "pred": "uncontrolled hypertension",
+      "confidence": "high",
+      "evidence": "Reason: Uncontrolled hypertension on 3 agents, r/o secondary causes. Routine.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_22",
+      "field": "urgency",
+      "gold": "routine",
+      "pred": "routine",
+      "confidence": "high",
+      "evidence": "Reason: Uncontrolled hypertension on 3 agents, r/o secondary causes. Routine.",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_22",
+      "field": "insurance",
+      "gold": [
+        "UnitedHealthcare",
+        "UHC"
+      ],
+      "pred": "UnitedHealthcare",
+      "confidence": "high",
+      "evidence": "Insurance: UHC",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_23",
+      "field": "patient_name",
+      "gold": "Rosa Delgado",
+      "pred": "Rosa Delgado",
+      "confidence": "high",
+      "evidence": "Paciente: Rosa Delgado",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_23",
+      "field": "dob",
+      "gold": "1959-09-05",
+      "pred": "1959-09-05",
+      "confidence": "high",
+      "evidence": "Fecha de nacimiento: 05/09/1959 (dia/mes/ano)",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_23",
+      "field": "referring_provider",
+      "gold": "Miguel Torres",
+      "pred": "Miguel Torres",
+      "confidence": "high",
+      "evidence": "Medico que refiere: Dr. Miguel Torres",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_23",
+      "field": "diagnosis",
+      "gold": [
+        "chronic kidney disease",
+        "CKD",
+        "insuficiencia renal cronica"
+      ],
+      "pred": "chronic kidney disease stage 3",
+      "confidence": "high",
+      "evidence": "Diagnostico: Insuficiencia renal cronica estadio 3 (CKD stage 3), eGFR 41",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_23",
+      "field": "urgency",
+      "gold": "routine",
+      "pred": "routine",
+      "confidence": "high",
+      "evidence": "Prioridad: rutina",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_23",
+      "field": "insurance",
+      "gold": "Medi-Cal",
+      "pred": "Medi-Cal",
+      "confidence": "high",
+      "evidence": "Seguro: Medi-Cal",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_24",
+      "field": "patient_name",
+      "gold": "Kenji Watanabe",
+      "pred": "Kenji Watanabe",
+      "confidence": "high",
+      "evidence": "Re: Kenji Watanabe",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_24",
+      "field": "dob",
+      "gold": null,
+      "pred": null,
+      "confidence": "high",
+      "evidence": "",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TN"
+    },
+    {
+      "fax_id": "fax_24",
+      "field": "referring_provider",
+      "gold": "Sam Fischer",
+      "pred": "Sam Fischer",
+      "confidence": "high",
+      "evidence": "From the office of Dr. Sam Fischer",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TP"
+    },
+    {
+      "fax_id": "fax_24",
+      "field": "diagnosis",
+      "gold": null,
+      "pred": null,
+      "confidence": "high",
+      "evidence": "Dx: see attached records",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TN"
+    },
+    {
+      "fax_id": "fax_24",
+      "field": "urgency",
+      "gold": null,
+      "pred": null,
+      "confidence": "high",
+      "evidence": "",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TN"
+    },
+    {
+      "fax_id": "fax_24",
+      "field": "insurance",
+      "gold": null,
+      "pred": null,
+      "confidence": "high",
+      "evidence": "",
+      "needs_review": false,
+      "correct": true,
+      "outcome": "TN"
+    }
+  ],
+  "extractions": [
+    {
+      "fax_id": "fax_01",
+      "fields": {
+        "patient_name": {
+          "value": "Maria Gonzalez",
+          "confidence": "high",
+          "evidence": "Patient Name: Maria Gonzalez",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1958-07-14",
+          "confidence": "high",
+          "evidence": "DOB: 07/14/1958",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Alan Brooks",
+          "confidence": "high",
+          "evidence": "Referring Provider: Dr. Alan Brooks, MD   NPI 1234567890",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "atrial fibrillation",
+          "confidence": "high",
+          "evidence": "Reason for referral: Atrial fibrillation, new onset, rate controlled on metoprolol.",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "routine",
+          "confidence": "high",
+          "evidence": "Priority: Routine",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Medicare",
+          "confidence": "high",
+          "evidence": "Insurance: Medicare  ID# 1EG4-TE5-MK72",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3586,
+      "output_tokens": 600,
+      "latency_s": 2.788,
+      "cost_usd": 0.00077665,
+      "error": null,
+      "extra": {
+        "wall_s": 5.713210899848491
+      }
+    },
+    {
+      "fax_id": "fax_02",
+      "fields": {
+        "patient_name": {
+          "value": "James O'Neill",
+          "confidence": "high",
+          "evidence": "Pt: James O'Neill",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1972-11-03",
+          "confidence": "high",
+          "evidence": "D.O.B. 11/O3/1972",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Priya Raman",
+          "confidence": "high",
+          "evidence": "Ref by: Priya Raman MD",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "type 2 diabetes mellitus with peripheral neuropathy",
+          "confidence": "high",
+          "evidence": "Dx: Type 2 diabetes mellitus w/ peripheral neuropathy, A1c 10.2",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "urgent",
+          "confidence": "high",
+          "evidence": "Pls see w/in 1 wk - poorly controlled despite 3 agents.",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Blue Cross Blue Shield",
+          "confidence": "high",
+          "evidence": "lns: Blue Cross B1ue Shield   mbr XQJ88123",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3553,
+      "output_tokens": 712,
+      "latency_s": 3.156,
+      "cost_usd": 0.00082605,
+      "error": null,
+      "extra": {
+        "wall_s": 6.076680799946189
+      }
+    },
+    {
+      "fax_id": "fax_03",
+      "fields": {
+        "patient_name": {
+          "value": "Wei Chen",
+          "confidence": "high",
+          "evidence": "PATIENT: CHEN, WEI",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1985-03-04",
+          "confidence": "high",
+          "evidence": "BIRTHDATE: 04-Mar-1985        SEX: F",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Laura Kim",
+          "confidence": "high",
+          "evidence": "REFERRING: Laura Kim, NP (Westgate Family Health)",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "migraine without aura",
+          "confidence": "high",
+          "evidence": "REASON: Migraine without aura, 8-10 headache days/month, failed triptans.",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "routine",
+          "confidence": "high",
+          "evidence": "Schedule: next available / routine",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Aetna",
+          "confidence": "high",
+          "evidence": "CARRIER: Aetna Choice POS II",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3521,
+      "output_tokens": 709,
+      "latency_s": 3.151,
+      "cost_usd": 0.00081815,
+      "error": null,
+      "extra": {
+        "wall_s": 6.550135799916461
+      }
+    },
+    {
+      "fax_id": "fax_04",
+      "fields": {
+        "patient_name": {
+          "value": "Robert Fields",
+          "confidence": "high",
+          "evidence": "Re: Robert Fields",
+          "needs_review": false
+        },
+        "dob": {
+          "value": null,
+          "confidence": "high",
+          "evidence": "",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Hannah Moss",
+          "confidence": "high",
+          "evidence": "From: Dr. Hannah Moss, Valley Urgent Care",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "COPD exacerbation",
+          "confidence": "high",
+          "evidence": "Hx: COPD on home O2, now COPD exacerbation, SpO2 86% RA.",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "stat",
+          "confidence": "high",
+          "evidence": "URGENT URGENT URGENT ... Please see TODAY - STAT.",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Humana Gold Plus",
+          "confidence": "medium",
+          "evidence": "Ins: Humana Gold Plus",
+          "needs_review": true
+        }
+      },
+      "input_tokens": 3500,
+      "output_tokens": 740,
+      "latency_s": 3.436,
+      "cost_usd": 0.00082945,
+      "error": null,
+      "extra": {
+        "wall_s": 6.367489199852571
+      }
+    },
+    {
+      "fax_id": "fax_05",
+      "fields": {
+        "patient_name": {
+          "value": "Aisha Rahman",
+          "confidence": "high",
+          "evidence": "Patient: Aisha Rahman",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1990-02-10",
+          "confidence": "high",
+          "evidence": "Date of birth: 02/10/1990",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Michael Ortiz",
+          "confidence": "high",
+          "evidence": "Referring clinician: Michael Ortiz, DO",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "iron deficiency anemia",
+          "confidence": "high",
+          "evidence": "Indication: Iron deficiency anemia, Hgb 8.9, not tolerating oral iron.",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "routine",
+          "confidence": "high",
+          "evidence": "Routine referral for IV iron eval.",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "UnitedHealthcare",
+          "confidence": "high",
+          "evidence": "Coverage: UnitedHealthcare Choice Plus",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3520,
+      "output_tokens": 838,
+      "latency_s": 3.969,
+      "cost_usd": 0.00088245,
+      "error": null,
+      "extra": {
+        "wall_s": 6.456416500033811
+      }
+    },
+    {
+      "fax_id": "fax_06",
+      "fields": {
+        "patient_name": {
+          "value": "Thomas Becker",
+          "confidence": "high",
+          "evidence": "I am writing to refer Mr. Thomas Becker (born March 9, 1949)",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1949-03-09",
+          "confidence": "high",
+          "evidence": "born March 9, 1949",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Susan Patel",
+          "confidence": "high",
+          "evidence": "Sincerely,\nSusan Patel, MD\nOakridge Geriatrics",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "Parkinson's disease",
+          "confidence": "high",
+          "evidence": "I suspect Parkinson's disease.",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": null,
+          "confidence": "high",
+          "evidence": "",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Medicare",
+          "confidence": "high",
+          "evidence": "He is covered by Medicare Part B.",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3520,
+      "output_tokens": 418,
+      "latency_s": 2.411,
+      "cost_usd": 0.00067245,
+      "error": null,
+      "extra": {
+        "wall_s": 5.586858300026506
+      }
+    },
+    {
+      "fax_id": "fax_07",
+      "fields": {
+        "patient_name": {
+          "value": "Linda Park",
+          "confidence": "high",
+          "evidence": "Patient name ______Linda Park_______",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1966-01-22",
+          "confidence": "high",
+          "evidence": "DOB ___1966-01-22___",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Kevin Wu",
+          "confidence": "high",
+          "evidence": "Referring MD ___Kevin Wu___",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "palpable breast mass",
+          "confidence": "high",
+          "evidence": "Diagnosis/Reason ___Palpable breast mass, left, 2 cm___",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "urgent",
+          "confidence": "high",
+          "evidence": "Priority:  [ ] Routine   [X] Urgent   [ ] STAT",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Cigna Open Access",
+          "confidence": "medium",
+          "evidence": "Insurance ___Cigna Open Access___",
+          "needs_review": true
+        }
+      },
+      "input_tokens": 3509,
+      "output_tokens": 801,
+      "latency_s": 3.651,
+      "cost_usd": 0.0008617500000000001,
+      "error": null,
+      "extra": {
+        "wall_s": 6.811932399868965
+      }
+    },
+    {
+      "fax_id": "fax_08",
+      "fields": {
+        "patient_name": {
+          "value": "David Kowalski",
+          "confidence": "high",
+          "evidence": "Patient: David Kowalski    DOB: 5/30/55",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1955-05-30",
+          "confidence": "high",
+          "evidence": "DOB: 5/30/55",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Rachel Green",
+          "confidence": "high",
+          "evidence": "Referring: Rachel Green, MD",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "exertional chest pain",
+          "confidence": "medium",
+          "evidence": "Reason: Exertional chest pain x 2 weeks, abnormal ECG (ST depression V4-V6).",
+          "needs_review": true
+        },
+        "urgency": {
+          "value": "urgent",
+          "confidence": "high",
+          "evidence": "Priority:  [X] Routine   [ ] Urgent   [ ] STAT\n   *** per Dr Green: changed to URGENT - see note ***",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Medicaid",
+          "confidence": "high",
+          "evidence": "Insurance: Medicaid  #MC00451982",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3534,
+      "output_tokens": 890,
+      "latency_s": 3.974,
+      "cost_usd": 0.00091125,
+      "error": null,
+      "extra": {
+        "wall_s": 7.310187599854544
+      }
+    },
+    {
+      "fax_id": "fax_09",
+      "fields": {
+        "patient_name": {
+          "value": "Sofia Martinez",
+          "confidence": "high",
+          "evidence": "Student: Sofia Martinez   DOB 08/17/2001",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "2001-08-17",
+          "confidence": "high",
+          "evidence": "DOB 08/17/2001",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Omar Haddad",
+          "confidence": "high",
+          "evidence": "Referred by: Dr. Omar Haddad",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "generalized anxiety disorder",
+          "confidence": "high",
+          "evidence": "Dx: Generalized anxiety disorder, requesting therapy + med eval. Routine.",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "routine",
+          "confidence": "high",
+          "evidence": "Dx: Generalized anxiety disorder, requesting therapy + med eval. Routine.",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Self-pay",
+          "confidence": "high",
+          "evidence": "Payment: SELF-PAY (no insurance on file)",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3482,
+      "output_tokens": 608,
+      "latency_s": 2.714,
+      "cost_usd": 0.0007598500000000001,
+      "error": null,
+      "extra": {
+        "wall_s": 5.145034500164911
+      }
+    },
+    {
+      "fax_id": "fax_10",
+      "fields": {
+        "patient_name": {
+          "value": "Gerald Hughes",
+          "confidence": "high",
+          "evidence": "Name: Gerald Hughes            DOB: 12/02/1951",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1951-12-02",
+          "confidence": "high",
+          "evidence": "DOB: 12/02/1951",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Nina Alvarez",
+          "confidence": "high",
+          "evidence": "Ref provider: Nina Alvarez, MD",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "knee osteoarthritis",
+          "confidence": "high",
+          "evidence": "Dx code: M17.11",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "routine",
+          "confidence": "high",
+          "evidence": "Notes: failed PT and injections. Routine scheduling OK.",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Medicare / AARP supplement",
+          "confidence": "medium",
+          "evidence": "Plan: Medicare / AARP supplement",
+          "needs_review": true
+        }
+      },
+      "input_tokens": 3473,
+      "output_tokens": 1134,
+      "latency_s": 4.83,
+      "cost_usd": 0.0010210500000000001,
+      "error": null,
+      "extra": {
+        "wall_s": 7.5077855999115855
+      }
+    },
+    {
+      "fax_id": "fax_11",
+      "fields": {
+        "patient_name": {
+          "value": "Kevin Tran",
+          "confidence": "high",
+          "evidence": "Pt Nme: Kev1n Tran",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1980-07-21",
+          "confidence": "high",
+          "evidence": "D0B: O7/2l/l98O",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Joseph Lee",
+          "confidence": "high",
+          "evidence": "Referring: Dr. J0seph Lee",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "lumbar radiculopathy L5",
+          "confidence": "high",
+          "evidence": "Dx: Lumbar radicu1opathy L5, foot drop deve1oping",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "urgent",
+          "confidence": "high",
+          "evidence": "Priority: URGNT",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Kaiser Permanente",
+          "confidence": "high",
+          "evidence": "Ins: Ka1ser Permanente",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3501,
+      "output_tokens": 764,
+      "latency_s": 3.866,
+      "cost_usd": 0.00084165,
+      "error": null,
+      "extra": {
+        "wall_s": 7.018761300016195
+      }
+    },
+    {
+      "fax_id": "fax_12",
+      "fields": {
+        "patient_name": {
+          "value": "Emily Watson",
+          "confidence": "high",
+          "evidence": "Patient: Emily Watson, DOB 06/11/1994",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1994-06-11",
+          "confidence": "high",
+          "evidence": "DOB 06/11/1994",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Carlos Diaz",
+          "confidence": "high",
+          "evidence": "From: Diaz Family Practice ... Referring: Carlos Diaz, MD",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "hypothyroidism",
+          "confidence": "high",
+          "evidence": "Reason: Hypothyroidism, TSH 14 on levothyroxine 100 mcg; dose titration and nodule f/u.",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "routine",
+          "confidence": "high",
+          "evidence": "Routine.",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": null,
+          "confidence": "high",
+          "evidence": "",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3482,
+      "output_tokens": 654,
+      "latency_s": 3.063,
+      "cost_usd": 0.0007828500000000001,
+      "error": null,
+      "extra": {
+        "wall_s": 6.430922300089151
+      }
+    },
+    {
+      "fax_id": "fax_13",
+      "fields": {
+        "patient_name": {
+          "value": "Noah Patel",
+          "confidence": "high",
+          "evidence": "Child: Noah Patel",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "2018-09-05",
+          "confidence": "high",
+          "evidence": "DOB: 09/05/2018",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Megan Foster",
+          "confidence": "high",
+          "evidence": "Referring pediatrician: Megan Foster, MD",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "recurrent acute otitis media",
+          "confidence": "high",
+          "evidence": "Dx: Recurrent acute otitis media, 6 episodes in 12 months. Eval for tubes. Routine.",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "routine",
+          "confidence": "high",
+          "evidence": "Eval for tubes. Routine.",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Aetna Better Health",
+          "confidence": "high",
+          "evidence": "Insurance: Aetna Better Health",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3512,
+      "output_tokens": 622,
+      "latency_s": 2.969,
+      "cost_usd": 0.0007728500000000001,
+      "error": null,
+      "extra": {
+        "wall_s": 5.539419800043106
+      }
+    },
+    {
+      "fax_id": "fax_14",
+      "fields": {
+        "patient_name": {
+          "value": "Grace Liu",
+          "confidence": "high",
+          "evidence": "Pt: Grace Liu",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1979-02-28",
+          "confidence": "high",
+          "evidence": "dob 2/28/79",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Jordan Ellis",
+          "confidence": "high",
+          "evidence": "From: Jordan Ellis, PA-C",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "pigmented lesion",
+          "confidence": "high",
+          "evidence": "Changing pigmented lesion on left upper back, irregular borders, r/o melanoma.",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "urgent",
+          "confidence": "high",
+          "evidence": "DERMATOLOGY - PLEASE EXPEDITE",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Anthem Blue Cross",
+          "confidence": "high",
+          "evidence": "Ins: Anthem Blue Cross PPO",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3478,
+      "output_tokens": 697,
+      "latency_s": 3.152,
+      "cost_usd": 0.0008035500000000001,
+      "error": null,
+      "extra": {
+        "wall_s": 5.427772399969399
+      }
+    },
+    {
+      "fax_id": "fax_15",
+      "fields": {
+        "patient_name": {
+          "value": "Harold Simmons",
+          "confidence": "high",
+          "evidence": "Patient: Harold Simmons   DOB 10/10/1940",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1940-10-10",
+          "confidence": "high",
+          "evidence": "Patient: Harold Simmons   DOB 10/10/1940",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Beatrice Okafor",
+          "confidence": "high",
+          "evidence": "Referring physician: Beatrice Okafor, MD",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "congestive heart failure",
+          "confidence": "high",
+          "evidence": "Dx: Congestive heart failure, EF 25%, 8 lb weight gain this week, dyspneic at rest.",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "stat",
+          "confidence": "high",
+          "evidence": "STAT - patient symptomatic, please call to arrange same-day visit.",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Humana Medicare Advantage",
+          "confidence": "medium",
+          "evidence": "Coverage: Medicare Advantage (Humana)",
+          "needs_review": true
+        }
+      },
+      "input_tokens": 3581,
+      "output_tokens": 800,
+      "latency_s": 3.58,
+      "cost_usd": 0.0008756500000000001,
+      "error": null,
+      "extra": {
+        "wall_s": 6.100499300053343
+      }
+    },
+    {
+      "fax_id": "fax_16",
+      "fields": {
+        "patient_name": {
+          "value": "Olivia Bennett",
+          "confidence": "high",
+          "evidence": "Patient: Olivia Bennett",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1988-04-19",
+          "confidence": "high",
+          "evidence": "DOB 04/19/1988",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": null,
+          "confidence": "high",
+          "evidence": "Riverside Family Clinic - Referral to Maternal Fetal Medicine",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "gestational diabetes",
+          "confidence": "high",
+          "evidence": "Reason: Gestational diabetes, fasting BG > 120 on diet; needs MFM co-management soon (within 1 week).",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "urgent",
+          "confidence": "high",
+          "evidence": "needs MFM co-management soon (within 1 week)",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Blue Shield of California",
+          "confidence": "high",
+          "evidence": "Insurance: Blue Shield of California",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3492,
+      "output_tokens": 618,
+      "latency_s": 2.882,
+      "cost_usd": 0.00076685,
+      "error": null,
+      "extra": {
+        "wall_s": 5.323790499940515
+      }
+    },
+    {
+      "fax_id": "fax_17",
+      "fields": {
+        "patient_name": {
+          "value": "John Smith",
+          "confidence": "high",
+          "evidence": "re: SMITH JOHN A  dob 6/7/45",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1945-06-07",
+          "confidence": "high",
+          "evidence": "dob 6/7/45",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "L. Nguyen",
+          "confidence": "high",
+          "evidence": "from Dr L. Nguyen",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "atrial fibrillation",
+          "confidence": "high",
+          "evidence": "afib w RVR hr 150s",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "stat",
+          "confidence": "high",
+          "evidence": "-> STAT cardiology",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "TRICARE For Life",
+          "confidence": "high",
+          "evidence": "ins: tricare for life",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3434,
+      "output_tokens": 775,
+      "latency_s": 3.631,
+      "cost_usd": 0.0008337500000000001,
+      "error": null,
+      "extra": {
+        "wall_s": 6.272664100164548
+      }
+    },
+    {
+      "fax_id": "fax_18",
+      "fields": {
+        "patient_name": {
+          "value": "Lukas Schneider",
+          "confidence": "high",
+          "evidence": "Name: Lukas Schneider",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1983-11-23",
+          "confidence": "high",
+          "evidence": "DOB: 23.11.1983",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Anna Weber",
+          "confidence": "high",
+          "evidence": "Referring doctor: Dr. med. Anna Weber",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "Crohn's disease, ileocolonic",
+          "confidence": "high",
+          "evidence": "Diagnosis: Crohn's disease, ileocolonic, on adalimumab.",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "routine",
+          "confidence": "high",
+          "evidence": "Routine transfer of care.",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Cigna Global",
+          "confidence": "high",
+          "evidence": "Insurance: Cigna Global",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3493,
+      "output_tokens": 791,
+      "latency_s": 3.549,
+      "cost_usd": 0.00085355,
+      "error": null,
+      "extra": {
+        "wall_s": 5.533051299862564
+      }
+    },
+    {
+      "fax_id": "fax_19",
+      "fields": {
+        "patient_name": {
+          "value": "Mary-Kate Sullivan-Reyes",
+          "confidence": "high",
+          "evidence": "Pt: Mary-Kate Sullivan-Reyes",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1970-03-15",
+          "confidence": "high",
+          "evidence": "DOB 03/15/1970",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Ethan Brooks",
+          "confidence": "high",
+          "evidence": "Ref: Ethan Brooks MD",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "seropositive rheumatoid arthritis",
+          "confidence": "high",
+          "evidence": "Dx: Seropositive rheumatoid arthritis, symmetric polyarthritis. Routine.",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "routine",
+          "confidence": "high",
+          "evidence": "Dx: Seropositive rheumatoid arthritis, symmetric polyarthritis. Routine.",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Blue Cross Blue Shield",
+          "confidence": "high",
+          "evidence": "Ins: BCBS",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3475,
+      "output_tokens": 733,
+      "latency_s": 3.25,
+      "cost_usd": 0.00082095,
+      "error": null,
+      "extra": {
+        "wall_s": 6.934301699977368
+      }
+    },
+    {
+      "fax_id": "fax_20",
+      "fields": {
+        "patient_name": {
+          "value": "Frank Moore",
+          "confidence": "high",
+          "evidence": "Patient: Frank Moore",
+          "needs_review": false
+        },
+        "dob": {
+          "value": null,
+          "confidence": "low",
+          "evidence": "DOB: 0?/14/1962  [illegible]",
+          "needs_review": true
+        },
+        "referring_provider": {
+          "value": "Lisa Chang",
+          "confidence": "medium",
+          "evidence": "Dr. Lisa Chang - sleep study referral",
+          "needs_review": true
+        },
+        "diagnosis": {
+          "value": "obstructive sleep apnea",
+          "confidence": "high",
+          "evidence": "Dx: Obstructive sleep apnea suspected, STOP-BANG 6. routine",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "routine",
+          "confidence": "high",
+          "evidence": "STOP-BANG 6. routine",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Aetna",
+          "confidence": "high",
+          "evidence": "Insurance: Aetna",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3475,
+      "output_tokens": 856,
+      "latency_s": 3.836,
+      "cost_usd": 0.00088245,
+      "error": null,
+      "extra": {
+        "wall_s": 6.378705800045282
+      }
+    },
+    {
+      "fax_id": "fax_21",
+      "fields": {
+        "patient_name": {
+          "value": "Ana Souza",
+          "confidence": "high",
+          "evidence": "Patient: Ana Souza",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1963-07-07",
+          "confidence": "high",
+          "evidence": "DOB: 07/07/1963",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Paul Mercer",
+          "confidence": "high",
+          "evidence": "Referring: Paul Mercer, MD",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "diabetic retinopathy",
+          "confidence": "high",
+          "evidence": "Dx: Diabetic retinopathy",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "urgent",
+          "confidence": "high",
+          "evidence": "ROUTINE OPHTHALMOLOGY REFERRAL FORM ... Comments: Please see ASAP - rapidly worsening vision in right eye over 3 days.",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Medicaid",
+          "confidence": "high",
+          "evidence": "Insurance: Medicaid",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3494,
+      "output_tokens": 670,
+      "latency_s": 3.326,
+      "cost_usd": 0.00079325,
+      "error": null,
+      "extra": {
+        "wall_s": 5.069600500166416
+      }
+    },
+    {
+      "fax_id": "fax_22",
+      "fields": {
+        "patient_name": {
+          "value": "Marcus Johnson",
+          "confidence": "high",
+          "evidence": "Patient: Marcus Johnson",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1977-12-25",
+          "confidence": "high",
+          "evidence": "DOB: 12/25/1977",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Jennifer Ross",
+          "confidence": "high",
+          "evidence": "FROM: Dr. Jennifer Ross, Internal Medicine",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "uncontrolled hypertension",
+          "confidence": "high",
+          "evidence": "Reason: Uncontrolled hypertension on 3 agents, r/o secondary causes. Routine.",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "routine",
+          "confidence": "high",
+          "evidence": "Reason: Uncontrolled hypertension on 3 agents, r/o secondary causes. Routine.",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "UnitedHealthcare",
+          "confidence": "high",
+          "evidence": "Insurance: UHC",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3485,
+      "output_tokens": 679,
+      "latency_s": 3.018,
+      "cost_usd": 0.00079595,
+      "error": null,
+      "extra": {
+        "wall_s": 5.074148799991235
+      }
+    },
+    {
+      "fax_id": "fax_23",
+      "fields": {
+        "patient_name": {
+          "value": "Rosa Delgado",
+          "confidence": "high",
+          "evidence": "Paciente: Rosa Delgado",
+          "needs_review": false
+        },
+        "dob": {
+          "value": "1959-09-05",
+          "confidence": "high",
+          "evidence": "Fecha de nacimiento: 05/09/1959 (dia/mes/ano)",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Miguel Torres",
+          "confidence": "high",
+          "evidence": "Medico que refiere: Dr. Miguel Torres",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": "chronic kidney disease stage 3",
+          "confidence": "high",
+          "evidence": "Diagnostico: Insuficiencia renal cronica estadio 3 (CKD stage 3), eGFR 41",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": "routine",
+          "confidence": "high",
+          "evidence": "Prioridad: rutina",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": "Medi-Cal",
+          "confidence": "high",
+          "evidence": "Seguro: Medi-Cal",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3519,
+      "output_tokens": 694,
+      "latency_s": 3.174,
+      "cost_usd": 0.00081025,
+      "error": null,
+      "extra": {
+        "wall_s": 6.037047900026664
+      }
+    },
+    {
+      "fax_id": "fax_24",
+      "fields": {
+        "patient_name": {
+          "value": "Kenji Watanabe",
+          "confidence": "high",
+          "evidence": "Re: Kenji Watanabe",
+          "needs_review": false
+        },
+        "dob": {
+          "value": null,
+          "confidence": "high",
+          "evidence": "",
+          "needs_review": false
+        },
+        "referring_provider": {
+          "value": "Sam Fischer",
+          "confidence": "high",
+          "evidence": "From the office of Dr. Sam Fischer",
+          "needs_review": false
+        },
+        "diagnosis": {
+          "value": null,
+          "confidence": "high",
+          "evidence": "Dx: see attached records",
+          "needs_review": false
+        },
+        "urgency": {
+          "value": null,
+          "confidence": "high",
+          "evidence": "",
+          "needs_review": false
+        },
+        "insurance": {
+          "value": null,
+          "confidence": "high",
+          "evidence": "",
+          "needs_review": false
+        }
+      },
+      "input_tokens": 3420,
+      "output_tokens": 575,
+      "latency_s": 2.611,
+      "cost_usd": 0.00073095,
+      "error": null,
+      "extra": {
+        "wall_s": 5.33046910003759
+      }
+    }
+  ]
+}

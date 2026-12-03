@@ -31,8 +31,12 @@ def _tokens(s: str) -> set[str]:
     return {t for t in re.findall(r"[a-z0-9.]+", s) if t.strip(".")} - {""}
 
 
+def _singular(t: str) -> str:
+    return t[:-1] if len(t) > 3 and t.endswith("s") and not t.endswith("ss") else t
+
+
 def _clean(tokens: set[str], drop: set[str]) -> set[str]:
-    return {t.strip(".") for t in tokens if t.strip(".") not in drop}
+    return {_singular(t.strip(".")) for t in tokens if t.strip(".") not in drop}
 
 
 def matches(field: str, pred: str | None, gold) -> bool:

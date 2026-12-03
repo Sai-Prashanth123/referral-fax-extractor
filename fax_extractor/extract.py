@@ -1,0 +1,133 @@
+"""LLM extraction of referral fields, with per-field confidence and a human-review flag."""
+from __future__ import annotations
+
+import json
+import time
+from dataclasses import dataclass, field
+
+import anthropic
+
+FIELDS = ["patient_name", "dob", "referring_provider", "diagnosis", "urgency", "insurance"]
+
+# USD per 1M tokens (input, output). Update if pricing changes.
+PRICING = {
+    "claude-opus-5-5": (4.00, 20.00),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-haiku-5-5": (0.10, 0.50),
+}
+
+PROMPTS = {
+    # Deliberately minimal: what a first draft usually looks like.
+    "baseline": """Extract these fields from the referral fax below: patient_name, dob,
+referring_provider, diagnosis, urgency, insurance. Give each a confidence (high/medium/low).
+
+<fax>
+{fax}
+</fax>""",
+    # Spells out the traps the eval exposed.
+    "careful": """You extract structured data from faxed medical referrals. The faxes are
+OCR'd and messy: expect character swaps (0/O, 1/l), checkboxes, cover sheets, letters,
+and non-English text. A wrong value that looks confident is worse than an empty one,
+because empty or low-confidence fields go to a human reviewer.
+
+Rules per field:
+- patient_name: the patient, never a parent/guardian. Output "First Last" even if the fax
+  writes "LAST, FIRST". Fix obvious OCR swaps (Kev1n -> Kevin).
+- dob: ISO YYYY-MM-DD. Do not confuse it with the fax/sent date. Respect stated formats
+  (dd.mm.yyyy, dia/mes/ano). Two-digit years are 19xx for adults. If any digit is
+  illegible or ambiguous, leave value empty.
+- referring_provider: the person who SENT the referral (From / Ref by / signature), not the
+  recipient (To / Dear Dr. X). Name only, no titles or credentials. If only a clinic is
+  named, leave empty.
+- diagnosis: the main condition in plain words, short (e.g. "atrial fibrillation"). If only
+  an ICD-10 code is given, give the condition name if you know it. Leave empty if the fax
+  only points to attachments.
+- urgency: exactly one of routine, urgent, stat. stat = same day / emergency; urgent =
+  expedite, ASAP, within ~1-2 weeks, or marked urgent; routine = explicitly routine or next
+  available. Notes or free text override a pre-printed header or checkbox. If nothing
+  indicates urgency, leave empty.
+- insurance: payer name only (e.g. "Aetna", "Medicare", "Self-pay"), no plan IDs.
+
+Confidence: "high" only if the value is stated clearly and needs no guessing. Use "medium"
+or "low" if you corrected OCR heavily, resolved a conflict, or inferred. For an empty value,
+use "high" if the fax clearly lacks the field.
+In evidence, quote the exact fax text you used (or "" if none).
+
+<fax>
+{fax}
+</fax>""",
+}
+
+_FIELD_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "value": {"type": "string", "description": "Extracted value, or empty string if absent/unreadable"},
+        "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+        "evidence": {"type": "string"},
+    },
+    "required": ["value", "confidence", "evidence"],
+    "additionalProperties": False,
+}
+
+SCHEMA = {
+    "type": "object",
+    "properties": {f: _FIELD_SCHEMA for f in FIELDS},
+    "required": FIELDS,
+    "additionalProperties": False,
+}
+
+
+@dataclass
+class Extraction:
+    fax_id: str
+    fields: dict  # field -> {"value", "confidence", "evidence", "needs_review"}
+    input_tokens: int = 0
+    output_tokens: int = 0
+    latency_s: float = 0.0
+    cost_usd: float = 0.0
+    error: str | None = None
+    extra: dict = field(default_factory=dict)
+
+
+def needs_review(confidence: str, value: str, review_threshold: str) -> bool:
+    """A field goes to a human when the model isn't confident enough in a non-empty value,
+    or isn't sure that an empty field is truly missing."""
+    order = {"low": 0, "medium": 1, "high": 2}
+    return order[confidence] < order[review_threshold]
+
+
+def extract(client: anthropic.Anthropic, fax_id: str, fax_text: str, *, model: str,
+            prompt: str, effort: str = "low", review_threshold: str = "high") -> Extraction:
+    start = time.perf_counter()
+    try:
+        response = client.messages.create(
+            model=model,
+            max_tokens=16000,
+            output_config={"effort": effort, "format": {"type": "json_schema", "schema": SCHEMA}},
+            messages=[{"role": "user", "content": PROMPTS[prompt].format(fax=fax_text)}],
+        )
+    except anthropic.APIError as e:
+        return Extraction(fax_id, {}, latency_s=time.perf_counter() - start, error=f"{type(e).__name__}: {e}")
+    latency = time.perf_counter() - start
+
+    usage = response.usage
+    in_price, out_price = PRICING.get(model, (0.0, 0.0))
+    cost = (usage.input_tokens * in_price + usage.output_tokens * out_price) / 1_000_000
+
+    if response.stop_reason != "end_turn":
+        return Extraction(fax_id, {}, usage.input_tokens, usage.output_tokens, latency, cost,
+                          error=f"stop_reason={response.stop_reason}")
+
+    text = next(b.text for b in response.content if b.type == "text")
+    raw = json.loads(text)
+    fields = {}
+    for f in FIELDS:
+        item = raw[f]
+        value = item["value"].strip()
+        fields[f] = {
+            "value": value or None,
+            "confidence": item["confidence"],
+            "evidence": item["evidence"],
+            "needs_review": needs_review(item["confidence"], value, review_threshold),
+        }
+    return Extraction(fax_id, fields, usage.input_tokens, usage.output_tokens, latency, cost)

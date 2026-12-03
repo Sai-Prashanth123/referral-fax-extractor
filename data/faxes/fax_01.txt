@@ -1,0 +1,10 @@
+FAX COVER - Lakeside Internal Medicine        Date: 10/14/2026   Pages: 2
+To: Heart & Rhythm Associates
+-------------------------------------------------------------
+REFERRAL FORM
+Patient Name: Maria Gonzalez          DOB: 07/14/1958
+Phone: (555) 201-3344
+Insurance: Medicare  ID# 1EG4-TE5-MK72
+Referring Provider: Dr. Alan Brooks, MD   NPI 1234567890
+Reason for referral: Atrial fibrillation, new onset, rate controlled on metoprolol.
+Priority: Routine

@@ -1,0 +1,23 @@
+{
+  "opus-baseline": {
+    "model": "claude-opus-5-5",
+    "prompt": "baseline",
+    "effort": "low",
+    "review_threshold": "high",
+    "mock_error_rate": 0.22
+  },
+  "opus-careful": {
+    "model": "claude-opus-5-5",
+    "prompt": "careful",
+    "effort": "low",
+    "review_threshold": "high",
+    "mock_error_rate": 0.10
+  },
+  "haiku-careful": {
+    "model": "claude-haiku-5-5",
+    "prompt": "careful",
+    "effort": "low",
+    "review_threshold": "high",
+    "mock_error_rate": 0.16
+  }
+}

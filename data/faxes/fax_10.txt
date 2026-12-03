@@ -1,0 +1,6 @@
+ORTHO REFERRAL
+Name: Gerald Hughes            DOB: 12/02/1951
+Plan: Medicare / AARP supplement
+Ref provider: Nina Alvarez, MD
+Dx code: M17.11
+Notes: failed PT and injections. Routine scheduling OK.

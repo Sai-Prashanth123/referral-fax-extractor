@@ -1,0 +1,6 @@
+Referral - Gastroenterology (transferred care, patient relocated from Germany)
+Name: Lukas Schneider
+DOB: 23.11.1983
+Insurance: Cigna Global
+Referring doctor: Dr. med. Anna Weber
+Diagnosis: Crohn's disease, ileocolonic, on adalimumab. Routine transfer of care.

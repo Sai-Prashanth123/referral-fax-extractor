@@ -1,0 +1,7 @@
+REFERRAL REQUEST                         Cardiology
+Priority:  [X] Routine   [ ] Urgent   [ ] STAT
+   *** per Dr Green: changed to URGENT - see note ***
+Patient: David Kowalski    DOB: 5/30/55
+Insurance: Medicaid  #MC00451982
+Referring: Rachel Green, MD
+Reason: Exertional chest pain x 2 weeks, abnormal ECG (ST depression V4-V6).

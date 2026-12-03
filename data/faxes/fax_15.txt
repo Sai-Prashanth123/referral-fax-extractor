@@ -1,0 +1,11 @@
+==================== FAX COVER SHEET ====================
+FROM: Okafor Internal Medicine        TO: Heart Failure Clinic
+PAGES: 3    RE: referral
+This fax contains protected health information.
+=========================================================
+[page 2]
+Patient: Harold Simmons   DOB 10/10/1940
+Coverage: Medicare Advantage (Humana)
+Referring physician: Beatrice Okafor, MD
+Dx: Congestive heart failure, EF 25%, 8 lb weight gain this week, dyspneic at rest.
+STAT - patient symptomatic, please call to arrange same-day visit.

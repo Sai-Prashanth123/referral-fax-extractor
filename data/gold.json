@@ -1,0 +1,221 @@
+{
+  "fax_01": {
+    "patient_name": "Maria Gonzalez",
+    "dob": "1958-07-14",
+    "referring_provider": "Alan Brooks",
+    "diagnosis": "atrial fibrillation",
+    "urgency": "routine",
+    "insurance": "Medicare"
+  },
+  "fax_02": {
+    "patient_name": "James O'Neill",
+    "dob": "1972-11-03",
+    "referring_provider": "Priya Raman",
+    "diagnosis": "type 2 diabetes",
+    "urgency": "urgent",
+    "insurance": [
+      "Blue Cross Blue Shield",
+      "BCBS"
+    ]
+  },
+  "fax_03": {
+    "patient_name": "Wei Chen",
+    "dob": "1985-03-04",
+    "referring_provider": "Laura Kim",
+    "diagnosis": "migraine without aura",
+    "urgency": "routine",
+    "insurance": "Aetna"
+  },
+  "fax_04": {
+    "patient_name": "Robert Fields",
+    "dob": null,
+    "referring_provider": "Hannah Moss",
+    "diagnosis": "COPD exacerbation",
+    "urgency": "stat",
+    "insurance": "Humana"
+  },
+  "fax_05": {
+    "patient_name": "Aisha Rahman",
+    "dob": "1990-02-10",
+    "referring_provider": "Michael Ortiz",
+    "diagnosis": "iron deficiency anemia",
+    "urgency": "routine",
+    "insurance": [
+      "UnitedHealthcare",
+      "UHC"
+    ]
+  },
+  "fax_06": {
+    "patient_name": "Thomas Becker",
+    "dob": "1949-03-09",
+    "referring_provider": "Susan Patel",
+    "diagnosis": "Parkinson's disease",
+    "urgency": null,
+    "insurance": "Medicare"
+  },
+  "fax_07": {
+    "patient_name": "Linda Park",
+    "dob": "1966-01-22",
+    "referring_provider": "Kevin Wu",
+    "diagnosis": "breast mass",
+    "urgency": "urgent",
+    "insurance": "Cigna"
+  },
+  "fax_08": {
+    "patient_name": "David Kowalski",
+    "dob": "1955-05-30",
+    "referring_provider": "Rachel Green",
+    "diagnosis": "chest pain",
+    "urgency": "urgent",
+    "insurance": "Medicaid"
+  },
+  "fax_09": {
+    "patient_name": "Sofia Martinez",
+    "dob": "2001-08-17",
+    "referring_provider": "Omar Haddad",
+    "diagnosis": "anxiety disorder",
+    "urgency": "routine",
+    "insurance": [
+      "Self-pay",
+      "self pay",
+      "none"
+    ]
+  },
+  "fax_10": {
+    "patient_name": "Gerald Hughes",
+    "dob": "1951-12-02",
+    "referring_provider": "Nina Alvarez",
+    "diagnosis": [
+      "osteoarthritis right knee",
+      "M17.11"
+    ],
+    "urgency": "routine",
+    "insurance": "Medicare"
+  },
+  "fax_11": {
+    "patient_name": "Kevin Tran",
+    "dob": "1980-07-21",
+    "referring_provider": "Joseph Lee",
+    "diagnosis": "lumbar radiculopathy",
+    "urgency": "urgent",
+    "insurance": "Kaiser Permanente"
+  },
+  "fax_12": {
+    "patient_name": "Emily Watson",
+    "dob": "1994-06-11",
+    "referring_provider": "Carlos Diaz",
+    "diagnosis": "hypothyroidism",
+    "urgency": "routine",
+    "insurance": null
+  },
+  "fax_13": {
+    "patient_name": "Noah Patel",
+    "dob": "2018-09-05",
+    "referring_provider": "Megan Foster",
+    "diagnosis": "recurrent otitis media",
+    "urgency": "routine",
+    "insurance": "Aetna Better Health"
+  },
+  "fax_14": {
+    "patient_name": "Grace Liu",
+    "dob": "1979-02-28",
+    "referring_provider": "Jordan Ellis",
+    "diagnosis": "pigmented lesion",
+    "urgency": "urgent",
+    "insurance": "Anthem"
+  },
+  "fax_15": {
+    "patient_name": "Harold Simmons",
+    "dob": "1940-10-10",
+    "referring_provider": "Beatrice Okafor",
+    "diagnosis": [
+      "congestive heart failure",
+      "heart failure",
+      "CHF"
+    ],
+    "urgency": "stat",
+    "insurance": "Humana"
+  },
+  "fax_16": {
+    "patient_name": "Olivia Bennett",
+    "dob": "1988-04-19",
+    "referring_provider": null,
+    "diagnosis": "gestational diabetes",
+    "urgency": "urgent",
+    "insurance": "Blue Shield of California"
+  },
+  "fax_17": {
+    "patient_name": "John Smith",
+    "dob": "1945-06-07",
+    "referring_provider": "L. Nguyen",
+    "diagnosis": "atrial fibrillation",
+    "urgency": "stat",
+    "insurance": "Tricare"
+  },
+  "fax_18": {
+    "patient_name": "Lukas Schneider",
+    "dob": "1983-11-23",
+    "referring_provider": "Anna Weber",
+    "diagnosis": "Crohn's disease",
+    "urgency": "routine",
+    "insurance": "Cigna"
+  },
+  "fax_19": {
+    "patient_name": "Mary-Kate Sullivan-Reyes",
+    "dob": "1970-03-15",
+    "referring_provider": "Ethan Brooks",
+    "diagnosis": "rheumatoid arthritis",
+    "urgency": "routine",
+    "insurance": [
+      "BCBS",
+      "Blue Cross Blue Shield"
+    ]
+  },
+  "fax_20": {
+    "patient_name": "Frank Moore",
+    "dob": null,
+    "referring_provider": "Lisa Chang",
+    "diagnosis": "obstructive sleep apnea",
+    "urgency": "routine",
+    "insurance": "Aetna"
+  },
+  "fax_21": {
+    "patient_name": "Ana Souza",
+    "dob": "1963-07-07",
+    "referring_provider": "Paul Mercer",
+    "diagnosis": "diabetic retinopathy",
+    "urgency": "urgent",
+    "insurance": "Medicaid"
+  },
+  "fax_22": {
+    "patient_name": "Marcus Johnson",
+    "dob": "1977-12-25",
+    "referring_provider": "Jennifer Ross",
+    "diagnosis": "hypertension",
+    "urgency": "routine",
+    "insurance": [
+      "UnitedHealthcare",
+      "UHC"
+    ]
+  },
+  "fax_23": {
+    "patient_name": "Rosa Delgado",
+    "dob": "1959-09-05",
+    "referring_provider": "Miguel Torres",
+    "diagnosis": [
+      "chronic kidney disease",
+      "CKD",
+      "insuficiencia renal cronica"
+    ],
+    "urgency": "routine",
+    "insurance": "Medi-Cal"
+  },
+  "fax_24": {
+    "patient_name": "Kenji Watanabe",
+    "dob": null,
+    "referring_provider": "Sam Fischer",
+    "diagnosis": null,
+    "urgency": null,
+    "insurance": null
+  }
+}

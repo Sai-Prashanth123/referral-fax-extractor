@@ -1,0 +1,5 @@
+RHEUM REFERRAL
+Pt: Mary-Kate Sullivan-Reyes     DOB 03/15/1970
+Ins: BCBS
+Ref: Ethan Brooks MD
+Dx: Seropositive rheumatoid arthritis, symmetric polyarthritis. Routine.

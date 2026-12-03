@@ -1,0 +1,5 @@
+To: Endocrine Associates     From: Diaz Family Practice
+Patient: Emily Watson, DOB 06/11/1994
+Referring: Carlos Diaz, MD
+Reason: Hypothyroidism, TSH 14 on levothyroxine 100 mcg; dose titration and nodule f/u.
+Routine.

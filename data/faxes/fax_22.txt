@@ -1,0 +1,4 @@
+TO: Dr. Steven Hall, Cardiology        FROM: Dr. Jennifer Ross, Internal Medicine
+Patient: Marcus Johnson   DOB: 12/25/1977
+Insurance: UHC
+Reason: Uncontrolled hypertension on 3 agents, r/o secondary causes. Routine.

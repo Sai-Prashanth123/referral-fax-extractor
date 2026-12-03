@@ -1,0 +1,7 @@
+Clinica del Valle - Referencia a Nefrologia
+Paciente: Rosa Delgado
+Fecha de nacimiento: 05/09/1959 (dia/mes/ano)
+Seguro: Medi-Cal
+Medico que refiere: Dr. Miguel Torres
+Diagnostico: Insuficiencia renal cronica estadio 3 (CKD stage 3), eGFR 41
+Prioridad: rutina

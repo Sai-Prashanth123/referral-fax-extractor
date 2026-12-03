@@ -1,0 +1,7 @@
+N0RTHSIDE PRIMARY CARE    fax 555-0192     pg 1/1
+REFERRAL  -  Endocrinology
+Pt: James O'Neill        D.O.B. 11/O3/1972
+lns: Blue Cross B1ue Shield   mbr XQJ88123
+Dx: Type 2 diabetes mellitus w/ peripheral neuropathy, A1c 10.2
+Pls see w/in 1 wk - poorly controlled despite 3 agents.
+Ref by: Priya Raman MD
